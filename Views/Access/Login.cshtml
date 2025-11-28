@@ -1,0 +1,64 @@
+﻿@{
+    Layout = null;
+    ViewBag.Title = "Iniciar Sesión";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title - Monster University</title>
+
+    <link href="@Url.Content("~/Content/bootstrap.css")" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet" />
+    <link href="~/Content/css/Login.css" rel="stylesheet" />
+</head>
+<body>
+   
+            <div class="login-card">
+                <!-- Logo -->
+                <div class="brand_logo_container">
+               
+                    <img src="~/images/monster_logo.jpg" class="brand_logo" alt="Logo Monster University">
+                </div>
+
+                <!-- Formulario -->
+                <form action="@Url.Action("Login", "Access")" method="post">
+                    <h3>Monster University</h3>
+                    <p class="subtitle">Sistema Académico</p>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    <label for="userLogin"><strong class="text-light">Usuario</strong></label>
+                    <div class="input-group flex-nowrap">
+                        <input required id="userLogin" name="userLogin" type="text"
+                               class="form-control" placeholder="Ej. Admin"
+                               aria-label="Username" autocomplete="username">
+                    </div>
+
+                    <label for="passLogin"><strong class="text-light">Contraseña</strong></label>
+                    <div class="input-group flex-nowrap">
+                        <input type="password" id="passLogin" name="passLogin"
+                               class="form-control" placeholder="******"
+                               autocomplete="current-password" required>
+                    </div>
+
+                    <div class="pt-3">
+                        <button type="submit" class="btn btn-info btn-lg">Ingresar</button>
+                    </div>
+
+                    <a href="@Url.Action("Recuperar", "Access")" class="forgot-link">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </form>
+            </div>
+  
+</body>
+</html>

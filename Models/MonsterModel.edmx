@@ -1,0 +1,2260 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Monster_UniversityModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AAMAT_MATR">
+          <Key>
+            <PropertyRef Name="AEASI_CODIGO" />
+            <PropertyRef Name="AEGRU_CODIGO" />
+            <PropertyRef Name="AEEST_CODIGO" />
+          </Key>
+          <Property Name="AEASI_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="AEGRU_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="AEEST_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="AAMAT_FECHA" Type="datetime" Nullable="false" />
+          <Property Name="AAMAT_ESTADO" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AANIV_NVEL">
+          <Key>
+            <PropertyRef Name="AECAR_CODIGO" />
+            <PropertyRef Name="AEASI_CODIGO" />
+          </Key>
+          <Property Name="AECAR_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="AEASI_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="AANIV_NUMERO" Type="int" Nullable="false" />
+          <Property Name="AANIV_CREDITOS" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AAREQ_REQI">
+          <Key>
+            <PropertyRef Name="AEASI_CODIGO" />
+            <PropertyRef Name="AEA_AEASI_CODIGO" />
+          </Key>
+          <Property Name="AEASI_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="AEA_AEASI_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AEARE_AREA">
+          <Key>
+            <PropertyRef Name="AEARE_CODIGO" />
+          </Key>
+          <Property Name="AEARE_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="AEARE_NOMBRE" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AEASI_ASIG">
+          <Key>
+            <PropertyRef Name="AEASI_CODIGO" />
+          </Key>
+          <Property Name="AEASI_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="AEARE_CODIGO" Type="char" MaxLength="10" />
+          <Property Name="AEASI_NOMBREASIG" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AEAUL_AULA">
+          <Key>
+            <PropertyRef Name="AEAUL_CODIGO" />
+          </Key>
+          <Property Name="AEAUL_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="AEAUL_NOMBRE" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="AEAUL_CAPACIDAD" Type="int" Nullable="false" />
+          <Property Name="AEAUL_UBICACION" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AECAR_CARR">
+          <Key>
+            <PropertyRef Name="AECAR_CODIGO" />
+          </Key>
+          <Property Name="AECAR_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="AECAR_NOMBRE" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="AECAR_DESCRIPCION" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="AEEST_ESTU">
+          <Key>
+            <PropertyRef Name="AEEST_CODIGO" />
+          </Key>
+          <Property Name="AEEST_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="AECAR_CODIGO" Type="char" MaxLength="10" />
+          <Property Name="PEPER_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AEGRU_GRUP">
+          <Key>
+            <PropertyRef Name="AEASI_CODIGO" />
+            <PropertyRef Name="AEGRU_CODIGO" />
+          </Key>
+          <Property Name="AEASI_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="AEGRU_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="AEAUL_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="AEHOR_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="AEPER_CODIGOPERI" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="AEGRU_CUPOMAX" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AEHOR_HORA">
+          <Key>
+            <PropertyRef Name="AEHOR_CODIGO" />
+          </Key>
+          <Property Name="AEHOR_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="AEHOR_DIASEMANA" Type="varchar" MaxLength="25" Nullable="false" />
+          <Property Name="AEHOR_HORAINICIO" Type="datetime" Nullable="false" />
+          <Property Name="AEHOR_HORAFIN" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AENOT_NOTA">
+          <Key>
+            <PropertyRef Name="AEEST_CODIGO" />
+            <PropertyRef Name="PEEMP_CODIGO" />
+            <PropertyRef Name="AENOT_CODIGO" />
+          </Key>
+          <Property Name="AEEST_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="PEEMP_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="AENOT_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="AEASI_CODIGO" Type="char" MaxLength="10" />
+          <Property Name="AEGRU_CODIGO" Type="char" MaxLength="10" />
+          <Property Name="AENOT_NOTA" Type="decimal" Precision="4" Scale="2" Nullable="false" />
+          <Property Name="AENOT_PARCIAL" Type="smallint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AEPER_PERI">
+          <Key>
+            <PropertyRef Name="AEPER_CODIGOPERI" />
+          </Key>
+          <Property Name="AEPER_CODIGOPERI" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="PEEMP_CODIGO" Type="char" MaxLength="10" />
+          <Property Name="AEPER_NOMBREPERI" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="AEPER_FECHAINICIO" Type="datetime" Nullable="false" />
+          <Property Name="AEPER_FECHAFIN" Type="datetime" Nullable="false" />
+          <Property Name="AEPER_ESTADO" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FEBEC_BECA">
+          <Key>
+            <PropertyRef Name="FEBEC_CODIGOBECA" />
+          </Key>
+          <Property Name="FEBEC_CODIGOBECA" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="FEBEC_NOMBREBECA" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="FEBEC_DESCRIPCIONB" Type="varchar" MaxLength="100" />
+          <Property Name="FEBEC_PORCENTAJE" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FECAF_CABFAC">
+          <Key>
+            <PropertyRef Name="FECAF_NUMFAC" />
+          </Key>
+          <Property Name="FECAF_NUMFAC" Type="char" MaxLength="6" Nullable="false" />
+          <Property Name="FEBEC_CODIGOBECA" Type="char" MaxLength="10" />
+          <Property Name="PEEMP_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="AEEST_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="FECAF_FECEMI" Type="datetime" Nullable="false" />
+          <Property Name="FECAF_AUTSRI" Type="varchar" MaxLength="50" />
+          <Property Name="FECAF_FEASRI" Type="datetime" />
+          <Property Name="FECAF_IVA" Type="numeric" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="FECAF_DESCUES" Type="numeric" Precision="10" Scale="2" />
+          <Property Name="FECAF_TOTPAG" Type="numeric" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="FECAF_SUBTOT" Type="numeric" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="FECAF_ESTADO" Type="varchar" MaxLength="25" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FECPO_CPAG">
+          <Key>
+            <PropertyRef Name="FECPO_CODIGO" />
+          </Key>
+          <Property Name="FECPO_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="FECPO_NOMBRE" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="FECPO_DESCRIPCION" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="FECPO_VALOR" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FEDET_DETA">
+          <Key>
+            <PropertyRef Name="FEDET_CODIGO" />
+          </Key>
+          <Property Name="FEDET_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="FECAF_NUMFAC" Type="char" MaxLength="6" Nullable="false" />
+          <Property Name="FECPO_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="FEDET_CANTIDAD" Type="int" Nullable="false" />
+          <Property Name="FEDET_TOTAL" Type="decimal" Precision="3" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FEFPG_FPAG">
+          <Key>
+            <PropertyRef Name="FEFPG_CODIGO" />
+          </Key>
+          <Property Name="FEFPG_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="FEPAG_COIDGO" Type="char" MaxLength="10" />
+          <Property Name="FEFPG_NOMBRE" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FEPAG_PAGO">
+          <Key>
+            <PropertyRef Name="FEPAG_COIDGO" />
+          </Key>
+          <Property Name="FEPAG_COIDGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="FECAF_NUMFAC" Type="char" MaxLength="6" Nullable="false" />
+          <Property Name="FEPAG_MONTO" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="FEPAG_FECHAPAGO" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PEDEP_DEPAR">
+          <Key>
+            <PropertyRef Name="PEDEP_CODIGO" />
+          </Key>
+          <Property Name="PEDEP_CODIGO" Type="char" MaxLength="3" Nullable="false" />
+          <Property Name="PEDEP_DESCRI" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PEEMP_EMPLE">
+          <Key>
+            <PropertyRef Name="PEEMP_CODIGO" />
+          </Key>
+          <Property Name="PEEMP_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="PEDEP_CODIGO" Type="char" MaxLength="3" Nullable="false" />
+          <Property Name="PEROL_CODIGO" Type="char" MaxLength="3" Nullable="false" />
+          <Property Name="PEPER_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PEESC_ESTCIV">
+          <Key>
+            <PropertyRef Name="PEESC_CODIGO" />
+          </Key>
+          <Property Name="PEESC_CODIGO" Type="char" MaxLength="3" Nullable="false" />
+          <Property Name="PEESC_DESCRI" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PEPER_PERS">
+          <Key>
+            <PropertyRef Name="PEPER_CODIGO" />
+          </Key>
+          <Property Name="PEPER_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="PSEX_CODIGO" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="PEESC_CODIGO" Type="char" MaxLength="3" />
+          <Property Name="PEPER_NOMBRE" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="PEPER_APELLIDO" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="PEPER_CEDULA" Type="char" MaxLength="10" />
+          <Property Name="PEPER_FECHANACI" Type="datetime" Nullable="false" />
+          <Property Name="PEPER_CARGAS" Type="numeric" Precision="2" Scale="0" Nullable="false" />
+          <Property Name="PEPER_DIRECCION" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="PEPER_CELULAR" Type="char" MaxLength="10" />
+          <Property Name="PEPER_TELDOM" Type="char" MaxLength="10" />
+          <Property Name="PEPER_EMAIL" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PEROL_ROLES">
+          <Key>
+            <PropertyRef Name="PEDEP_CODIGO" />
+            <PropertyRef Name="PEROL_CODIGO" />
+          </Key>
+          <Property Name="PEDEP_CODIGO" Type="char" MaxLength="3" Nullable="false" />
+          <Property Name="PEROL_CODIGO" Type="char" MaxLength="3" Nullable="false" />
+          <Property Name="PEROL_DESCRI" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PSEX_SEXO">
+          <Key>
+            <PropertyRef Name="PSEX_CODIGO" />
+          </Key>
+          <Property Name="PSEX_CODIGO" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="PSEX_DESCRI" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="XEEST_ESTAD">
+          <Key>
+            <PropertyRef Name="XEEST_CODIGO" />
+          </Key>
+          <Property Name="XEEST_CODIGO" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="XEEST_DESCRI" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="XEOPC_OPCIO">
+          <Key>
+            <PropertyRef Name="XEOPC_CODIGO" />
+          </Key>
+          <Property Name="XEOPC_CODIGO" Type="char" MaxLength="3" Nullable="false" />
+          <Property Name="XESIS_CODIGO" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="XEOPC_DESCRI" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="XEOXP_OPCPE">
+          <Key>
+            <PropertyRef Name="XEOPC_CODIGO" />
+            <PropertyRef Name="XEPER_CODIGO" />
+            <PropertyRef Name="XEOXP_FECASI" />
+          </Key>
+          <Property Name="XEOPC_CODIGO" Type="char" MaxLength="3" Nullable="false" />
+          <Property Name="XEPER_CODIGO" Type="char" MaxLength="8" Nullable="false" />
+          <Property Name="XEOXP_FECASI" Type="datetime" Nullable="false" />
+          <Property Name="XEOXP_FECRET" Type="datetime" />
+        </EntityType>
+        <EntityType Name="XEPER_PERFI">
+          <Key>
+            <PropertyRef Name="XEPER_CODIGO" />
+          </Key>
+          <Property Name="XEPER_CODIGO" Type="char" MaxLength="8" Nullable="false" />
+          <Property Name="XEPER_DESCRI" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="XEPER_OBSER" Type="text" />
+        </EntityType>
+        <EntityType Name="XESIS_SISTE">
+          <Key>
+            <PropertyRef Name="XESIS_CODIGO" />
+          </Key>
+          <Property Name="XESIS_CODIGO" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="XESIS_DESCRI" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="XEUSU_USUAR">
+          <Key>
+            <PropertyRef Name="XEUSU_LOGIN" />
+          </Key>
+          <Property Name="XEUSU_LOGIN" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="XEUSU_PASWD" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="XEEST_CODIGO" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="PEPER_CODIGO" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="XEUSU_FECCRE" Type="datetime" Nullable="false" />
+          <Property Name="XEUSU_FECMOD" Type="datetime" Nullable="false" />
+          <Property Name="XEUSU_PIEFIR" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="XEUSU_TOKEN_REC" Type="varchar" MaxLength="100" />
+          <Property Name="XEUSU_FEC_EXP_TOK" Type="datetime" />
+        </EntityType>
+        <EntityType Name="XEUXP_USUPE">
+          <Key>
+            <PropertyRef Name="XEUSU_LOGIN" />
+            <PropertyRef Name="XEPER_CODIGO" />
+            <PropertyRef Name="XEUXP_FECASI" />
+          </Key>
+          <Property Name="XEUSU_LOGIN" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="XEPER_CODIGO" Type="char" MaxLength="8" Nullable="false" />
+          <Property Name="XEUXP_FECASI" Type="datetime" Nullable="false" />
+          <Property Name="XEUXP_FECRET" Type="datetime" />
+        </EntityType>
+        <Association Name="FK_AAMAT_MA_ESTU_MATR_AEEST_ES">
+          <End Role="AEEST_ESTU" Type="Self.AEEST_ESTU" Multiplicity="1" />
+          <End Role="AAMAT_MATR" Type="Self.AAMAT_MATR" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEEST_ESTU">
+              <PropertyRef Name="AEEST_CODIGO" />
+            </Principal>
+            <Dependent Role="AAMAT_MATR">
+              <PropertyRef Name="AEEST_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AAMAT_MA_GRUP_MATR_AEGRU_GR">
+          <End Role="AEGRU_GRUP" Type="Self.AEGRU_GRUP" Multiplicity="1" />
+          <End Role="AAMAT_MATR" Type="Self.AAMAT_MATR" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEGRU_GRUP">
+              <PropertyRef Name="AEASI_CODIGO" />
+              <PropertyRef Name="AEGRU_CODIGO" />
+            </Principal>
+            <Dependent Role="AAMAT_MATR">
+              <PropertyRef Name="AEASI_CODIGO" />
+              <PropertyRef Name="AEGRU_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AANIV_NV_ASIG_NVEL_AEASI_AS">
+          <End Role="AEASI_ASIG" Type="Self.AEASI_ASIG" Multiplicity="1" />
+          <End Role="AANIV_NVEL" Type="Self.AANIV_NVEL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEASI_ASIG">
+              <PropertyRef Name="AEASI_CODIGO" />
+            </Principal>
+            <Dependent Role="AANIV_NVEL">
+              <PropertyRef Name="AEASI_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AANIV_NV_CARR_NVEL_AECAR_CA">
+          <End Role="AECAR_CARR" Type="Self.AECAR_CARR" Multiplicity="1" />
+          <End Role="AANIV_NVEL" Type="Self.AANIV_NVEL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AECAR_CARR">
+              <PropertyRef Name="AECAR_CODIGO" />
+            </Principal>
+            <Dependent Role="AANIV_NVEL">
+              <PropertyRef Name="AECAR_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AAREQ_RE_ASIG_REQI_AEASI_AS">
+          <End Role="AEASI_ASIG" Type="Self.AEASI_ASIG" Multiplicity="1" />
+          <End Role="AAREQ_REQI" Type="Self.AAREQ_REQI" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEASI_ASIG">
+              <PropertyRef Name="AEASI_CODIGO" />
+            </Principal>
+            <Dependent Role="AAREQ_REQI">
+              <PropertyRef Name="AEA_AEASI_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AAREQ_RE_REQI_ASIG_AEASI_AS">
+          <End Role="AEASI_ASIG" Type="Self.AEASI_ASIG" Multiplicity="1" />
+          <End Role="AAREQ_REQI" Type="Self.AAREQ_REQI" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEASI_ASIG">
+              <PropertyRef Name="AEASI_CODIGO" />
+            </Principal>
+            <Dependent Role="AAREQ_REQI">
+              <PropertyRef Name="AEASI_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AEASI_AS_AR_AEARE__AEARE_AR">
+          <End Role="AEARE_AREA" Type="Self.AEARE_AREA" Multiplicity="0..1" />
+          <End Role="AEASI_ASIG" Type="Self.AEASI_ASIG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEARE_AREA">
+              <PropertyRef Name="AEARE_CODIGO" />
+            </Principal>
+            <Dependent Role="AEASI_ASIG">
+              <PropertyRef Name="AEARE_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AEEST_ES_AR_AECAR__AECAR_CA">
+          <End Role="AECAR_CARR" Type="Self.AECAR_CARR" Multiplicity="0..1" />
+          <End Role="AEEST_ESTU" Type="Self.AEEST_ESTU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AECAR_CARR">
+              <PropertyRef Name="AECAR_CODIGO" />
+            </Principal>
+            <Dependent Role="AEEST_ESTU">
+              <PropertyRef Name="AECAR_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AEEST_ES_PR_PEPER__PEPER_PE">
+          <End Role="PEPER_PERS" Type="Self.PEPER_PERS" Multiplicity="1" />
+          <End Role="AEEST_ESTU" Type="Self.AEEST_ESTU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PEPER_PERS">
+              <PropertyRef Name="PEPER_CODIGO" />
+            </Principal>
+            <Dependent Role="AEEST_ESTU">
+              <PropertyRef Name="PEPER_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AEGRU_GR_AR_AEASI__AEASI_AS">
+          <End Role="AEASI_ASIG" Type="Self.AEASI_ASIG" Multiplicity="1" />
+          <End Role="AEGRU_GRUP" Type="Self.AEGRU_GRUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEASI_ASIG">
+              <PropertyRef Name="AEASI_CODIGO" />
+            </Principal>
+            <Dependent Role="AEGRU_GRUP">
+              <PropertyRef Name="AEASI_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AEGRU_GR_AR_AEAUL__AEAUL_AU">
+          <End Role="AEAUL_AULA" Type="Self.AEAUL_AULA" Multiplicity="1" />
+          <End Role="AEGRU_GRUP" Type="Self.AEGRU_GRUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEAUL_AULA">
+              <PropertyRef Name="AEAUL_CODIGO" />
+            </Principal>
+            <Dependent Role="AEGRU_GRUP">
+              <PropertyRef Name="AEAUL_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AEGRU_GR_AR_AEHOR__AEHOR_HO">
+          <End Role="AEHOR_HORA" Type="Self.AEHOR_HORA" Multiplicity="1" />
+          <End Role="AEGRU_GRUP" Type="Self.AEGRU_GRUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEHOR_HORA">
+              <PropertyRef Name="AEHOR_CODIGO" />
+            </Principal>
+            <Dependent Role="AEGRU_GRUP">
+              <PropertyRef Name="AEHOR_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AEGRU_GR_AR_AEPER__AEPER_PE">
+          <End Role="AEPER_PERI" Type="Self.AEPER_PERI" Multiplicity="1" />
+          <End Role="AEGRU_GRUP" Type="Self.AEGRU_GRUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEPER_PERI">
+              <PropertyRef Name="AEPER_CODIGOPERI" />
+            </Principal>
+            <Dependent Role="AEGRU_GRUP">
+              <PropertyRef Name="AEPER_CODIGOPERI" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AENOT_NO_AR_AEEST__AEEST_ES">
+          <End Role="AEEST_ESTU" Type="Self.AEEST_ESTU" Multiplicity="1" />
+          <End Role="AENOT_NOTA" Type="Self.AENOT_NOTA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEEST_ESTU">
+              <PropertyRef Name="AEEST_CODIGO" />
+            </Principal>
+            <Dependent Role="AENOT_NOTA">
+              <PropertyRef Name="AEEST_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AENOT_NO_AR_AEGRU__AEGRU_GR">
+          <End Role="AEGRU_GRUP" Type="Self.AEGRU_GRUP" Multiplicity="0..1" />
+          <End Role="AENOT_NOTA" Type="Self.AENOT_NOTA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEGRU_GRUP">
+              <PropertyRef Name="AEASI_CODIGO" />
+              <PropertyRef Name="AEGRU_CODIGO" />
+            </Principal>
+            <Dependent Role="AENOT_NOTA">
+              <PropertyRef Name="AEASI_CODIGO" />
+              <PropertyRef Name="AEGRU_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AENOT_NO_AR_PEEMP__PEEMP_EM">
+          <End Role="PEEMP_EMPLE" Type="Self.PEEMP_EMPLE" Multiplicity="1" />
+          <End Role="AENOT_NOTA" Type="Self.AENOT_NOTA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PEEMP_EMPLE">
+              <PropertyRef Name="PEEMP_CODIGO" />
+            </Principal>
+            <Dependent Role="AENOT_NOTA">
+              <PropertyRef Name="PEEMP_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AEPER_PE_AR_PEEMP__PEEMP_EM">
+          <End Role="PEEMP_EMPLE" Type="Self.PEEMP_EMPLE" Multiplicity="0..1" />
+          <End Role="AEPER_PERI" Type="Self.AEPER_PERI" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PEEMP_EMPLE">
+              <PropertyRef Name="PEEMP_CODIGO" />
+            </Principal>
+            <Dependent Role="AEPER_PERI">
+              <PropertyRef Name="PEEMP_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FECAF_CA_FR_AEEST__AEEST_ES">
+          <End Role="AEEST_ESTU" Type="Self.AEEST_ESTU" Multiplicity="1" />
+          <End Role="FECAF_CABFAC" Type="Self.FECAF_CABFAC" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEEST_ESTU">
+              <PropertyRef Name="AEEST_CODIGO" />
+            </Principal>
+            <Dependent Role="FECAF_CABFAC">
+              <PropertyRef Name="AEEST_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FECAF_CA_FR_FEBEC__FEBEC_BE">
+          <End Role="FEBEC_BECA" Type="Self.FEBEC_BECA" Multiplicity="0..1" />
+          <End Role="FECAF_CABFAC" Type="Self.FECAF_CABFAC" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FEBEC_BECA">
+              <PropertyRef Name="FEBEC_CODIGOBECA" />
+            </Principal>
+            <Dependent Role="FECAF_CABFAC">
+              <PropertyRef Name="FEBEC_CODIGOBECA" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FECAF_CA_FR_PEEMP__PEEMP_EM">
+          <End Role="PEEMP_EMPLE" Type="Self.PEEMP_EMPLE" Multiplicity="1" />
+          <End Role="FECAF_CABFAC" Type="Self.FECAF_CABFAC" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PEEMP_EMPLE">
+              <PropertyRef Name="PEEMP_CODIGO" />
+            </Principal>
+            <Dependent Role="FECAF_CABFAC">
+              <PropertyRef Name="PEEMP_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FEDET_DE_FR_FECAF__FECAF_CA">
+          <End Role="FECAF_CABFAC" Type="Self.FECAF_CABFAC" Multiplicity="1" />
+          <End Role="FEDET_DETA" Type="Self.FEDET_DETA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FECAF_CABFAC">
+              <PropertyRef Name="FECAF_NUMFAC" />
+            </Principal>
+            <Dependent Role="FEDET_DETA">
+              <PropertyRef Name="FECAF_NUMFAC" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FEDET_DE_FR_FECPO__FECPO_CP">
+          <End Role="FECPO_CPAG" Type="Self.FECPO_CPAG" Multiplicity="1" />
+          <End Role="FEDET_DETA" Type="Self.FEDET_DETA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FECPO_CPAG">
+              <PropertyRef Name="FECPO_CODIGO" />
+            </Principal>
+            <Dependent Role="FEDET_DETA">
+              <PropertyRef Name="FECPO_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FEFPG_FP_FR_FEPAG__FEPAG_PA">
+          <End Role="FEPAG_PAGO" Type="Self.FEPAG_PAGO" Multiplicity="0..1" />
+          <End Role="FEFPG_FPAG" Type="Self.FEFPG_FPAG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FEPAG_PAGO">
+              <PropertyRef Name="FEPAG_COIDGO" />
+            </Principal>
+            <Dependent Role="FEFPG_FPAG">
+              <PropertyRef Name="FEPAG_COIDGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FEPAG_PA_FR_FECAF__FECAF_CA">
+          <End Role="FECAF_CABFAC" Type="Self.FECAF_CABFAC" Multiplicity="1" />
+          <End Role="FEPAG_PAGO" Type="Self.FEPAG_PAGO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FECAF_CABFAC">
+              <PropertyRef Name="FECAF_NUMFAC" />
+            </Principal>
+            <Dependent Role="FEPAG_PAGO">
+              <PropertyRef Name="FECAF_NUMFAC" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PEEMP_EM_PR_PEPER__PEPER_PE">
+          <End Role="PEPER_PERS" Type="Self.PEPER_PERS" Multiplicity="1" />
+          <End Role="PEEMP_EMPLE" Type="Self.PEEMP_EMPLE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PEPER_PERS">
+              <PropertyRef Name="PEPER_CODIGO" />
+            </Principal>
+            <Dependent Role="PEEMP_EMPLE">
+              <PropertyRef Name="PEPER_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PEEMP_EM_PR_PEROL__PEROL_RO">
+          <End Role="PEROL_ROLES" Type="Self.PEROL_ROLES" Multiplicity="1" />
+          <End Role="PEEMP_EMPLE" Type="Self.PEEMP_EMPLE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PEROL_ROLES">
+              <PropertyRef Name="PEDEP_CODIGO" />
+              <PropertyRef Name="PEROL_CODIGO" />
+            </Principal>
+            <Dependent Role="PEEMP_EMPLE">
+              <PropertyRef Name="PEDEP_CODIGO" />
+              <PropertyRef Name="PEROL_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PEPER_PE_PR_PEESC__PEESC_ES">
+          <End Role="PEESC_ESTCIV" Type="Self.PEESC_ESTCIV" Multiplicity="0..1" />
+          <End Role="PEPER_PERS" Type="Self.PEPER_PERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PEESC_ESTCIV">
+              <PropertyRef Name="PEESC_CODIGO" />
+            </Principal>
+            <Dependent Role="PEPER_PERS">
+              <PropertyRef Name="PEESC_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PEPER_PE_PR_PESEX__PSEX_SEX">
+          <End Role="PSEX_SEXO" Type="Self.PSEX_SEXO" Multiplicity="1" />
+          <End Role="PEPER_PERS" Type="Self.PEPER_PERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PSEX_SEXO">
+              <PropertyRef Name="PSEX_CODIGO" />
+            </Principal>
+            <Dependent Role="PEPER_PERS">
+              <PropertyRef Name="PSEX_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PEROL_RO_PR_PEDEP__PEDEP_DE">
+          <End Role="PEDEP_DEPAR" Type="Self.PEDEP_DEPAR" Multiplicity="1" />
+          <End Role="PEROL_ROLES" Type="Self.PEROL_ROLES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PEDEP_DEPAR">
+              <PropertyRef Name="PEDEP_CODIGO" />
+            </Principal>
+            <Dependent Role="PEROL_ROLES">
+              <PropertyRef Name="PEDEP_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_XEOPC_OP_XR_XESIS__XESIS_SI">
+          <End Role="XESIS_SISTE" Type="Self.XESIS_SISTE" Multiplicity="1" />
+          <End Role="XEOPC_OPCIO" Type="Self.XEOPC_OPCIO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="XESIS_SISTE">
+              <PropertyRef Name="XESIS_CODIGO" />
+            </Principal>
+            <Dependent Role="XEOPC_OPCIO">
+              <PropertyRef Name="XESIS_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_XEOXP_OP_XR_XEOPC__XEOPC_OP">
+          <End Role="XEOPC_OPCIO" Type="Self.XEOPC_OPCIO" Multiplicity="1" />
+          <End Role="XEOXP_OPCPE" Type="Self.XEOXP_OPCPE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="XEOPC_OPCIO">
+              <PropertyRef Name="XEOPC_CODIGO" />
+            </Principal>
+            <Dependent Role="XEOXP_OPCPE">
+              <PropertyRef Name="XEOPC_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_XEOXP_OP_XR_XEPER__XEPER_PE">
+          <End Role="XEPER_PERFI" Type="Self.XEPER_PERFI" Multiplicity="1" />
+          <End Role="XEOXP_OPCPE" Type="Self.XEOXP_OPCPE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="XEPER_PERFI">
+              <PropertyRef Name="XEPER_CODIGO" />
+            </Principal>
+            <Dependent Role="XEOXP_OPCPE">
+              <PropertyRef Name="XEPER_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_XEUSU_US_XR_PEPER__PEPER_PE">
+          <End Role="PEPER_PERS" Type="Self.PEPER_PERS" Multiplicity="1" />
+          <End Role="XEUSU_USUAR" Type="Self.XEUSU_USUAR" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PEPER_PERS">
+              <PropertyRef Name="PEPER_CODIGO" />
+            </Principal>
+            <Dependent Role="XEUSU_USUAR">
+              <PropertyRef Name="PEPER_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_XEUSU_US_XR_XEEST__XEEST_ES">
+          <End Role="XEEST_ESTAD" Type="Self.XEEST_ESTAD" Multiplicity="1" />
+          <End Role="XEUSU_USUAR" Type="Self.XEUSU_USUAR" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="XEEST_ESTAD">
+              <PropertyRef Name="XEEST_CODIGO" />
+            </Principal>
+            <Dependent Role="XEUSU_USUAR">
+              <PropertyRef Name="XEEST_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_XEUXP_US_XR_XEPER__XEPER_PE">
+          <End Role="XEPER_PERFI" Type="Self.XEPER_PERFI" Multiplicity="1" />
+          <End Role="XEUXP_USUPE" Type="Self.XEUXP_USUPE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="XEPER_PERFI">
+              <PropertyRef Name="XEPER_CODIGO" />
+            </Principal>
+            <Dependent Role="XEUXP_USUPE">
+              <PropertyRef Name="XEPER_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_XEUXP_US_XR_XEUSU__XEUSU_US">
+          <End Role="XEUSU_USUAR" Type="Self.XEUSU_USUAR" Multiplicity="1" />
+          <End Role="XEUXP_USUPE" Type="Self.XEUXP_USUPE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="XEUSU_USUAR">
+              <PropertyRef Name="XEUSU_LOGIN" />
+            </Principal>
+            <Dependent Role="XEUXP_USUPE">
+              <PropertyRef Name="XEUSU_LOGIN" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="sp_ValidarAcceso" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UsuarioIngresado" Type="varchar" Mode="In" />
+        </Function>
+        <EntityContainer Name="Monster_UniversityModelStoreContainer">
+          <EntitySet Name="AAMAT_MATR" EntityType="Self.AAMAT_MATR" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AANIV_NVEL" EntityType="Self.AANIV_NVEL" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AAREQ_REQI" EntityType="Self.AAREQ_REQI" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AEARE_AREA" EntityType="Self.AEARE_AREA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AEASI_ASIG" EntityType="Self.AEASI_ASIG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AEAUL_AULA" EntityType="Self.AEAUL_AULA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AECAR_CARR" EntityType="Self.AECAR_CARR" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AEEST_ESTU" EntityType="Self.AEEST_ESTU" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AEGRU_GRUP" EntityType="Self.AEGRU_GRUP" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AEHOR_HORA" EntityType="Self.AEHOR_HORA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AENOT_NOTA" EntityType="Self.AENOT_NOTA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AEPER_PERI" EntityType="Self.AEPER_PERI" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FEBEC_BECA" EntityType="Self.FEBEC_BECA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FECAF_CABFAC" EntityType="Self.FECAF_CABFAC" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FECPO_CPAG" EntityType="Self.FECPO_CPAG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FEDET_DETA" EntityType="Self.FEDET_DETA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FEFPG_FPAG" EntityType="Self.FEFPG_FPAG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FEPAG_PAGO" EntityType="Self.FEPAG_PAGO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PEDEP_DEPAR" EntityType="Self.PEDEP_DEPAR" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PEEMP_EMPLE" EntityType="Self.PEEMP_EMPLE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PEESC_ESTCIV" EntityType="Self.PEESC_ESTCIV" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PEPER_PERS" EntityType="Self.PEPER_PERS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PEROL_ROLES" EntityType="Self.PEROL_ROLES" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PSEX_SEXO" EntityType="Self.PSEX_SEXO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="XEEST_ESTAD" EntityType="Self.XEEST_ESTAD" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="XEOPC_OPCIO" EntityType="Self.XEOPC_OPCIO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="XEOXP_OPCPE" EntityType="Self.XEOXP_OPCPE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="XEPER_PERFI" EntityType="Self.XEPER_PERFI" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="XESIS_SISTE" EntityType="Self.XESIS_SISTE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="XEUSU_USUAR" EntityType="Self.XEUSU_USUAR" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="XEUXP_USUPE" EntityType="Self.XEUXP_USUPE" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_AAMAT_MA_ESTU_MATR_AEEST_ES" Association="Self.FK_AAMAT_MA_ESTU_MATR_AEEST_ES">
+            <End Role="AEEST_ESTU" EntitySet="AEEST_ESTU" />
+            <End Role="AAMAT_MATR" EntitySet="AAMAT_MATR" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AAMAT_MA_GRUP_MATR_AEGRU_GR" Association="Self.FK_AAMAT_MA_GRUP_MATR_AEGRU_GR">
+            <End Role="AEGRU_GRUP" EntitySet="AEGRU_GRUP" />
+            <End Role="AAMAT_MATR" EntitySet="AAMAT_MATR" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AANIV_NV_ASIG_NVEL_AEASI_AS" Association="Self.FK_AANIV_NV_ASIG_NVEL_AEASI_AS">
+            <End Role="AEASI_ASIG" EntitySet="AEASI_ASIG" />
+            <End Role="AANIV_NVEL" EntitySet="AANIV_NVEL" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AANIV_NV_CARR_NVEL_AECAR_CA" Association="Self.FK_AANIV_NV_CARR_NVEL_AECAR_CA">
+            <End Role="AECAR_CARR" EntitySet="AECAR_CARR" />
+            <End Role="AANIV_NVEL" EntitySet="AANIV_NVEL" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AAREQ_RE_ASIG_REQI_AEASI_AS" Association="Self.FK_AAREQ_RE_ASIG_REQI_AEASI_AS">
+            <End Role="AEASI_ASIG" EntitySet="AEASI_ASIG" />
+            <End Role="AAREQ_REQI" EntitySet="AAREQ_REQI" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AAREQ_RE_REQI_ASIG_AEASI_AS" Association="Self.FK_AAREQ_RE_REQI_ASIG_AEASI_AS">
+            <End Role="AEASI_ASIG" EntitySet="AEASI_ASIG" />
+            <End Role="AAREQ_REQI" EntitySet="AAREQ_REQI" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AEASI_AS_AR_AEARE__AEARE_AR" Association="Self.FK_AEASI_AS_AR_AEARE__AEARE_AR">
+            <End Role="AEARE_AREA" EntitySet="AEARE_AREA" />
+            <End Role="AEASI_ASIG" EntitySet="AEASI_ASIG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AEEST_ES_AR_AECAR__AECAR_CA" Association="Self.FK_AEEST_ES_AR_AECAR__AECAR_CA">
+            <End Role="AECAR_CARR" EntitySet="AECAR_CARR" />
+            <End Role="AEEST_ESTU" EntitySet="AEEST_ESTU" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AEEST_ES_PR_PEPER__PEPER_PE" Association="Self.FK_AEEST_ES_PR_PEPER__PEPER_PE">
+            <End Role="PEPER_PERS" EntitySet="PEPER_PERS" />
+            <End Role="AEEST_ESTU" EntitySet="AEEST_ESTU" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AEGRU_GR_AR_AEASI__AEASI_AS" Association="Self.FK_AEGRU_GR_AR_AEASI__AEASI_AS">
+            <End Role="AEASI_ASIG" EntitySet="AEASI_ASIG" />
+            <End Role="AEGRU_GRUP" EntitySet="AEGRU_GRUP" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AEGRU_GR_AR_AEAUL__AEAUL_AU" Association="Self.FK_AEGRU_GR_AR_AEAUL__AEAUL_AU">
+            <End Role="AEAUL_AULA" EntitySet="AEAUL_AULA" />
+            <End Role="AEGRU_GRUP" EntitySet="AEGRU_GRUP" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AEGRU_GR_AR_AEHOR__AEHOR_HO" Association="Self.FK_AEGRU_GR_AR_AEHOR__AEHOR_HO">
+            <End Role="AEHOR_HORA" EntitySet="AEHOR_HORA" />
+            <End Role="AEGRU_GRUP" EntitySet="AEGRU_GRUP" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AEGRU_GR_AR_AEPER__AEPER_PE" Association="Self.FK_AEGRU_GR_AR_AEPER__AEPER_PE">
+            <End Role="AEPER_PERI" EntitySet="AEPER_PERI" />
+            <End Role="AEGRU_GRUP" EntitySet="AEGRU_GRUP" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AENOT_NO_AR_AEEST__AEEST_ES" Association="Self.FK_AENOT_NO_AR_AEEST__AEEST_ES">
+            <End Role="AEEST_ESTU" EntitySet="AEEST_ESTU" />
+            <End Role="AENOT_NOTA" EntitySet="AENOT_NOTA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AENOT_NO_AR_AEGRU__AEGRU_GR" Association="Self.FK_AENOT_NO_AR_AEGRU__AEGRU_GR">
+            <End Role="AEGRU_GRUP" EntitySet="AEGRU_GRUP" />
+            <End Role="AENOT_NOTA" EntitySet="AENOT_NOTA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AENOT_NO_AR_PEEMP__PEEMP_EM" Association="Self.FK_AENOT_NO_AR_PEEMP__PEEMP_EM">
+            <End Role="PEEMP_EMPLE" EntitySet="PEEMP_EMPLE" />
+            <End Role="AENOT_NOTA" EntitySet="AENOT_NOTA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AEPER_PE_AR_PEEMP__PEEMP_EM" Association="Self.FK_AEPER_PE_AR_PEEMP__PEEMP_EM">
+            <End Role="PEEMP_EMPLE" EntitySet="PEEMP_EMPLE" />
+            <End Role="AEPER_PERI" EntitySet="AEPER_PERI" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FECAF_CA_FR_AEEST__AEEST_ES" Association="Self.FK_FECAF_CA_FR_AEEST__AEEST_ES">
+            <End Role="AEEST_ESTU" EntitySet="AEEST_ESTU" />
+            <End Role="FECAF_CABFAC" EntitySet="FECAF_CABFAC" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FECAF_CA_FR_FEBEC__FEBEC_BE" Association="Self.FK_FECAF_CA_FR_FEBEC__FEBEC_BE">
+            <End Role="FEBEC_BECA" EntitySet="FEBEC_BECA" />
+            <End Role="FECAF_CABFAC" EntitySet="FECAF_CABFAC" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FECAF_CA_FR_PEEMP__PEEMP_EM" Association="Self.FK_FECAF_CA_FR_PEEMP__PEEMP_EM">
+            <End Role="PEEMP_EMPLE" EntitySet="PEEMP_EMPLE" />
+            <End Role="FECAF_CABFAC" EntitySet="FECAF_CABFAC" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FEDET_DE_FR_FECAF__FECAF_CA" Association="Self.FK_FEDET_DE_FR_FECAF__FECAF_CA">
+            <End Role="FECAF_CABFAC" EntitySet="FECAF_CABFAC" />
+            <End Role="FEDET_DETA" EntitySet="FEDET_DETA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FEDET_DE_FR_FECPO__FECPO_CP" Association="Self.FK_FEDET_DE_FR_FECPO__FECPO_CP">
+            <End Role="FECPO_CPAG" EntitySet="FECPO_CPAG" />
+            <End Role="FEDET_DETA" EntitySet="FEDET_DETA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FEFPG_FP_FR_FEPAG__FEPAG_PA" Association="Self.FK_FEFPG_FP_FR_FEPAG__FEPAG_PA">
+            <End Role="FEPAG_PAGO" EntitySet="FEPAG_PAGO" />
+            <End Role="FEFPG_FPAG" EntitySet="FEFPG_FPAG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FEPAG_PA_FR_FECAF__FECAF_CA" Association="Self.FK_FEPAG_PA_FR_FECAF__FECAF_CA">
+            <End Role="FECAF_CABFAC" EntitySet="FECAF_CABFAC" />
+            <End Role="FEPAG_PAGO" EntitySet="FEPAG_PAGO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PEEMP_EM_PR_PEPER__PEPER_PE" Association="Self.FK_PEEMP_EM_PR_PEPER__PEPER_PE">
+            <End Role="PEPER_PERS" EntitySet="PEPER_PERS" />
+            <End Role="PEEMP_EMPLE" EntitySet="PEEMP_EMPLE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PEEMP_EM_PR_PEROL__PEROL_RO" Association="Self.FK_PEEMP_EM_PR_PEROL__PEROL_RO">
+            <End Role="PEROL_ROLES" EntitySet="PEROL_ROLES" />
+            <End Role="PEEMP_EMPLE" EntitySet="PEEMP_EMPLE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PEPER_PE_PR_PEESC__PEESC_ES" Association="Self.FK_PEPER_PE_PR_PEESC__PEESC_ES">
+            <End Role="PEESC_ESTCIV" EntitySet="PEESC_ESTCIV" />
+            <End Role="PEPER_PERS" EntitySet="PEPER_PERS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PEPER_PE_PR_PESEX__PSEX_SEX" Association="Self.FK_PEPER_PE_PR_PESEX__PSEX_SEX">
+            <End Role="PSEX_SEXO" EntitySet="PSEX_SEXO" />
+            <End Role="PEPER_PERS" EntitySet="PEPER_PERS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PEROL_RO_PR_PEDEP__PEDEP_DE" Association="Self.FK_PEROL_RO_PR_PEDEP__PEDEP_DE">
+            <End Role="PEDEP_DEPAR" EntitySet="PEDEP_DEPAR" />
+            <End Role="PEROL_ROLES" EntitySet="PEROL_ROLES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_XEOPC_OP_XR_XESIS__XESIS_SI" Association="Self.FK_XEOPC_OP_XR_XESIS__XESIS_SI">
+            <End Role="XESIS_SISTE" EntitySet="XESIS_SISTE" />
+            <End Role="XEOPC_OPCIO" EntitySet="XEOPC_OPCIO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_XEOXP_OP_XR_XEOPC__XEOPC_OP" Association="Self.FK_XEOXP_OP_XR_XEOPC__XEOPC_OP">
+            <End Role="XEOPC_OPCIO" EntitySet="XEOPC_OPCIO" />
+            <End Role="XEOXP_OPCPE" EntitySet="XEOXP_OPCPE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_XEOXP_OP_XR_XEPER__XEPER_PE" Association="Self.FK_XEOXP_OP_XR_XEPER__XEPER_PE">
+            <End Role="XEPER_PERFI" EntitySet="XEPER_PERFI" />
+            <End Role="XEOXP_OPCPE" EntitySet="XEOXP_OPCPE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_XEUSU_US_XR_PEPER__PEPER_PE" Association="Self.FK_XEUSU_US_XR_PEPER__PEPER_PE">
+            <End Role="PEPER_PERS" EntitySet="PEPER_PERS" />
+            <End Role="XEUSU_USUAR" EntitySet="XEUSU_USUAR" />
+          </AssociationSet>
+          <AssociationSet Name="FK_XEUSU_US_XR_XEEST__XEEST_ES" Association="Self.FK_XEUSU_US_XR_XEEST__XEEST_ES">
+            <End Role="XEEST_ESTAD" EntitySet="XEEST_ESTAD" />
+            <End Role="XEUSU_USUAR" EntitySet="XEUSU_USUAR" />
+          </AssociationSet>
+          <AssociationSet Name="FK_XEUXP_US_XR_XEPER__XEPER_PE" Association="Self.FK_XEUXP_US_XR_XEPER__XEPER_PE">
+            <End Role="XEPER_PERFI" EntitySet="XEPER_PERFI" />
+            <End Role="XEUXP_USUPE" EntitySet="XEUXP_USUPE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_XEUXP_US_XR_XEUSU__XEUSU_US" Association="Self.FK_XEUXP_US_XR_XEUSU__XEUSU_US">
+            <End Role="XEUSU_USUAR" EntitySet="XEUSU_USUAR" />
+            <End Role="XEUXP_USUPE" EntitySet="XEUXP_USUPE" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="Monster_UniversityModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="AAMAT_MATR">
+          <Key>
+            <PropertyRef Name="AEASI_CODIGO" />
+            <PropertyRef Name="AEGRU_CODIGO" />
+            <PropertyRef Name="AEEST_CODIGO" />
+          </Key>
+          <Property Name="AEASI_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="AEGRU_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="AEEST_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="AAMAT_FECHA" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="AAMAT_ESTADO" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="AEEST_ESTU" Relationship="Self.FK_AAMAT_MA_ESTU_MATR_AEEST_ES" FromRole="AAMAT_MATR" ToRole="AEEST_ESTU" />
+          <NavigationProperty Name="AEGRU_GRUP" Relationship="Self.FK_AAMAT_MA_GRUP_MATR_AEGRU_GR" FromRole="AAMAT_MATR" ToRole="AEGRU_GRUP" />
+        </EntityType>
+        <EntityType Name="AANIV_NVEL">
+          <Key>
+            <PropertyRef Name="AECAR_CODIGO" />
+            <PropertyRef Name="AEASI_CODIGO" />
+          </Key>
+          <Property Name="AECAR_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="AEASI_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="AANIV_NUMERO" Type="Int32" Nullable="false" />
+          <Property Name="AANIV_CREDITOS" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="AEASI_ASIG" Relationship="Self.FK_AANIV_NV_ASIG_NVEL_AEASI_AS" FromRole="AANIV_NVEL" ToRole="AEASI_ASIG" />
+          <NavigationProperty Name="AECAR_CARR" Relationship="Self.FK_AANIV_NV_CARR_NVEL_AECAR_CA" FromRole="AANIV_NVEL" ToRole="AECAR_CARR" />
+        </EntityType>
+        <EntityType Name="AEARE_AREA">
+          <Key>
+            <PropertyRef Name="AEARE_CODIGO" />
+          </Key>
+          <Property Name="AEARE_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="AEARE_NOMBRE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="AEASI_ASIG" Relationship="Self.FK_AEASI_AS_AR_AEARE__AEARE_AR" FromRole="AEARE_AREA" ToRole="AEASI_ASIG" />
+        </EntityType>
+        <EntityType Name="AEASI_ASIG">
+          <Key>
+            <PropertyRef Name="AEASI_CODIGO" />
+          </Key>
+          <Property Name="AEASI_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="AEARE_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="AEASI_NOMBREASIG" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="AANIV_NVEL" Relationship="Self.FK_AANIV_NV_ASIG_NVEL_AEASI_AS" FromRole="AEASI_ASIG" ToRole="AANIV_NVEL" />
+          <NavigationProperty Name="AEARE_AREA" Relationship="Self.FK_AEASI_AS_AR_AEARE__AEARE_AR" FromRole="AEASI_ASIG" ToRole="AEARE_AREA" />
+          <NavigationProperty Name="AEGRU_GRUP" Relationship="Self.FK_AEGRU_GR_AR_AEASI__AEASI_AS" FromRole="AEASI_ASIG" ToRole="AEGRU_GRUP" />
+          <NavigationProperty Name="AEASI_ASIG1" Relationship="Self.AAREQ_REQI" FromRole="AEASI_ASIG" ToRole="AEASI_ASIG1" />
+          <NavigationProperty Name="AEASI_ASIG2" Relationship="Self.AAREQ_REQI" FromRole="AEASI_ASIG1" ToRole="AEASI_ASIG" />
+        </EntityType>
+        <EntityType Name="AEAUL_AULA">
+          <Key>
+            <PropertyRef Name="AEAUL_CODIGO" />
+          </Key>
+          <Property Name="AEAUL_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="AEAUL_NOMBRE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="AEAUL_CAPACIDAD" Type="Int32" Nullable="false" />
+          <Property Name="AEAUL_UBICACION" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="AEGRU_GRUP" Relationship="Self.FK_AEGRU_GR_AR_AEAUL__AEAUL_AU" FromRole="AEAUL_AULA" ToRole="AEGRU_GRUP" />
+        </EntityType>
+        <EntityType Name="AECAR_CARR">
+          <Key>
+            <PropertyRef Name="AECAR_CODIGO" />
+          </Key>
+          <Property Name="AECAR_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="AECAR_NOMBRE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="AECAR_DESCRIPCION" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="AANIV_NVEL" Relationship="Self.FK_AANIV_NV_CARR_NVEL_AECAR_CA" FromRole="AECAR_CARR" ToRole="AANIV_NVEL" />
+          <NavigationProperty Name="AEEST_ESTU" Relationship="Self.FK_AEEST_ES_AR_AECAR__AECAR_CA" FromRole="AECAR_CARR" ToRole="AEEST_ESTU" />
+        </EntityType>
+        <EntityType Name="AEEST_ESTU">
+          <Key>
+            <PropertyRef Name="AEEST_CODIGO" />
+          </Key>
+          <Property Name="AEEST_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="AECAR_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="PEPER_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="AAMAT_MATR" Relationship="Self.FK_AAMAT_MA_ESTU_MATR_AEEST_ES" FromRole="AEEST_ESTU" ToRole="AAMAT_MATR" />
+          <NavigationProperty Name="AECAR_CARR" Relationship="Self.FK_AEEST_ES_AR_AECAR__AECAR_CA" FromRole="AEEST_ESTU" ToRole="AECAR_CARR" />
+          <NavigationProperty Name="PEPER_PERS" Relationship="Self.FK_AEEST_ES_PR_PEPER__PEPER_PE" FromRole="AEEST_ESTU" ToRole="PEPER_PERS" />
+          <NavigationProperty Name="AENOT_NOTA" Relationship="Self.FK_AENOT_NO_AR_AEEST__AEEST_ES" FromRole="AEEST_ESTU" ToRole="AENOT_NOTA" />
+          <NavigationProperty Name="FECAF_CABFAC" Relationship="Self.FK_FECAF_CA_FR_AEEST__AEEST_ES" FromRole="AEEST_ESTU" ToRole="FECAF_CABFAC" />
+        </EntityType>
+        <EntityType Name="AEGRU_GRUP">
+          <Key>
+            <PropertyRef Name="AEASI_CODIGO" />
+            <PropertyRef Name="AEGRU_CODIGO" />
+          </Key>
+          <Property Name="AEASI_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="AEGRU_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="AEAUL_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="AEHOR_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="AEPER_CODIGOPERI" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="AEGRU_CUPOMAX" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="AAMAT_MATR" Relationship="Self.FK_AAMAT_MA_GRUP_MATR_AEGRU_GR" FromRole="AEGRU_GRUP" ToRole="AAMAT_MATR" />
+          <NavigationProperty Name="AEASI_ASIG" Relationship="Self.FK_AEGRU_GR_AR_AEASI__AEASI_AS" FromRole="AEGRU_GRUP" ToRole="AEASI_ASIG" />
+          <NavigationProperty Name="AEAUL_AULA" Relationship="Self.FK_AEGRU_GR_AR_AEAUL__AEAUL_AU" FromRole="AEGRU_GRUP" ToRole="AEAUL_AULA" />
+          <NavigationProperty Name="AEHOR_HORA" Relationship="Self.FK_AEGRU_GR_AR_AEHOR__AEHOR_HO" FromRole="AEGRU_GRUP" ToRole="AEHOR_HORA" />
+          <NavigationProperty Name="AEPER_PERI" Relationship="Self.FK_AEGRU_GR_AR_AEPER__AEPER_PE" FromRole="AEGRU_GRUP" ToRole="AEPER_PERI" />
+          <NavigationProperty Name="AENOT_NOTA" Relationship="Self.FK_AENOT_NO_AR_AEGRU__AEGRU_GR" FromRole="AEGRU_GRUP" ToRole="AENOT_NOTA" />
+        </EntityType>
+        <EntityType Name="AEHOR_HORA">
+          <Key>
+            <PropertyRef Name="AEHOR_CODIGO" />
+          </Key>
+          <Property Name="AEHOR_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="AEHOR_DIASEMANA" Type="String" MaxLength="25" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="AEHOR_HORAINICIO" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="AEHOR_HORAFIN" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="AEGRU_GRUP" Relationship="Self.FK_AEGRU_GR_AR_AEHOR__AEHOR_HO" FromRole="AEHOR_HORA" ToRole="AEGRU_GRUP" />
+        </EntityType>
+        <EntityType Name="AENOT_NOTA">
+          <Key>
+            <PropertyRef Name="AEEST_CODIGO" />
+            <PropertyRef Name="PEEMP_CODIGO" />
+            <PropertyRef Name="AENOT_CODIGO" />
+          </Key>
+          <Property Name="AEEST_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="PEEMP_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="AENOT_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="AEASI_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="AEGRU_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="AENOT_NOTA1" Type="Decimal" Precision="4" Scale="2" Nullable="false" />
+          <Property Name="AENOT_PARCIAL" Type="Int16" Nullable="false" />
+          <NavigationProperty Name="AEEST_ESTU" Relationship="Self.FK_AENOT_NO_AR_AEEST__AEEST_ES" FromRole="AENOT_NOTA" ToRole="AEEST_ESTU" />
+          <NavigationProperty Name="AEGRU_GRUP" Relationship="Self.FK_AENOT_NO_AR_AEGRU__AEGRU_GR" FromRole="AENOT_NOTA" ToRole="AEGRU_GRUP" />
+          <NavigationProperty Name="PEEMP_EMPLE" Relationship="Self.FK_AENOT_NO_AR_PEEMP__PEEMP_EM" FromRole="AENOT_NOTA" ToRole="PEEMP_EMPLE" />
+        </EntityType>
+        <EntityType Name="AEPER_PERI">
+          <Key>
+            <PropertyRef Name="AEPER_CODIGOPERI" />
+          </Key>
+          <Property Name="AEPER_CODIGOPERI" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="PEEMP_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="AEPER_NOMBREPERI" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="AEPER_FECHAINICIO" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="AEPER_FECHAFIN" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="AEPER_ESTADO" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="AEGRU_GRUP" Relationship="Self.FK_AEGRU_GR_AR_AEPER__AEPER_PE" FromRole="AEPER_PERI" ToRole="AEGRU_GRUP" />
+          <NavigationProperty Name="PEEMP_EMPLE" Relationship="Self.FK_AEPER_PE_AR_PEEMP__PEEMP_EM" FromRole="AEPER_PERI" ToRole="PEEMP_EMPLE" />
+        </EntityType>
+        <EntityType Name="FEBEC_BECA">
+          <Key>
+            <PropertyRef Name="FEBEC_CODIGOBECA" />
+          </Key>
+          <Property Name="FEBEC_CODIGOBECA" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="FEBEC_NOMBREBECA" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FEBEC_DESCRIPCIONB" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="FEBEC_PORCENTAJE" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="FECAF_CABFAC" Relationship="Self.FK_FECAF_CA_FR_FEBEC__FEBEC_BE" FromRole="FEBEC_BECA" ToRole="FECAF_CABFAC" />
+        </EntityType>
+        <EntityType Name="FECAF_CABFAC">
+          <Key>
+            <PropertyRef Name="FECAF_NUMFAC" />
+          </Key>
+          <Property Name="FECAF_NUMFAC" Type="String" MaxLength="6" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="FEBEC_CODIGOBECA" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="PEEMP_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="AEEST_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="FECAF_FECEMI" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="FECAF_AUTSRI" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FECAF_FEASRI" Type="DateTime" Precision="3" />
+          <Property Name="FECAF_IVA" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="FECAF_DESCUES" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="FECAF_TOTPAG" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="FECAF_SUBTOT" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="FECAF_ESTADO" Type="String" MaxLength="25" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="AEEST_ESTU" Relationship="Self.FK_FECAF_CA_FR_AEEST__AEEST_ES" FromRole="FECAF_CABFAC" ToRole="AEEST_ESTU" />
+          <NavigationProperty Name="FEBEC_BECA" Relationship="Self.FK_FECAF_CA_FR_FEBEC__FEBEC_BE" FromRole="FECAF_CABFAC" ToRole="FEBEC_BECA" />
+          <NavigationProperty Name="PEEMP_EMPLE" Relationship="Self.FK_FECAF_CA_FR_PEEMP__PEEMP_EM" FromRole="FECAF_CABFAC" ToRole="PEEMP_EMPLE" />
+          <NavigationProperty Name="FEDET_DETA" Relationship="Self.FK_FEDET_DE_FR_FECAF__FECAF_CA" FromRole="FECAF_CABFAC" ToRole="FEDET_DETA" />
+          <NavigationProperty Name="FEPAG_PAGO" Relationship="Self.FK_FEPAG_PA_FR_FECAF__FECAF_CA" FromRole="FECAF_CABFAC" ToRole="FEPAG_PAGO" />
+        </EntityType>
+        <EntityType Name="FECPO_CPAG">
+          <Key>
+            <PropertyRef Name="FECPO_CODIGO" />
+          </Key>
+          <Property Name="FECPO_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="FECPO_NOMBRE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FECPO_DESCRIPCION" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FECPO_VALOR" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <NavigationProperty Name="FEDET_DETA" Relationship="Self.FK_FEDET_DE_FR_FECPO__FECPO_CP" FromRole="FECPO_CPAG" ToRole="FEDET_DETA" />
+        </EntityType>
+        <EntityType Name="FEDET_DETA">
+          <Key>
+            <PropertyRef Name="FEDET_CODIGO" />
+          </Key>
+          <Property Name="FEDET_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="FECAF_NUMFAC" Type="String" MaxLength="6" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="FECPO_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="FEDET_CANTIDAD" Type="Int32" Nullable="false" />
+          <Property Name="FEDET_TOTAL" Type="Decimal" Precision="3" Scale="2" Nullable="false" />
+          <NavigationProperty Name="FECAF_CABFAC" Relationship="Self.FK_FEDET_DE_FR_FECAF__FECAF_CA" FromRole="FEDET_DETA" ToRole="FECAF_CABFAC" />
+          <NavigationProperty Name="FECPO_CPAG" Relationship="Self.FK_FEDET_DE_FR_FECPO__FECPO_CP" FromRole="FEDET_DETA" ToRole="FECPO_CPAG" />
+        </EntityType>
+        <EntityType Name="FEFPG_FPAG">
+          <Key>
+            <PropertyRef Name="FEFPG_CODIGO" />
+          </Key>
+          <Property Name="FEFPG_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="FEPAG_COIDGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="FEFPG_NOMBRE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="FEPAG_PAGO" Relationship="Self.FK_FEFPG_FP_FR_FEPAG__FEPAG_PA" FromRole="FEFPG_FPAG" ToRole="FEPAG_PAGO" />
+        </EntityType>
+        <EntityType Name="FEPAG_PAGO">
+          <Key>
+            <PropertyRef Name="FEPAG_COIDGO" />
+          </Key>
+          <Property Name="FEPAG_COIDGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="FECAF_NUMFAC" Type="String" MaxLength="6" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="FEPAG_MONTO" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="FEPAG_FECHAPAGO" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="FECAF_CABFAC" Relationship="Self.FK_FEPAG_PA_FR_FECAF__FECAF_CA" FromRole="FEPAG_PAGO" ToRole="FECAF_CABFAC" />
+          <NavigationProperty Name="FEFPG_FPAG" Relationship="Self.FK_FEFPG_FP_FR_FEPAG__FEPAG_PA" FromRole="FEPAG_PAGO" ToRole="FEFPG_FPAG" />
+        </EntityType>
+        <EntityType Name="PEDEP_DEPAR">
+          <Key>
+            <PropertyRef Name="PEDEP_CODIGO" />
+          </Key>
+          <Property Name="PEDEP_CODIGO" Type="String" MaxLength="3" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="PEDEP_DESCRI" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="PEROL_ROLES" Relationship="Self.FK_PEROL_RO_PR_PEDEP__PEDEP_DE" FromRole="PEDEP_DEPAR" ToRole="PEROL_ROLES" />
+        </EntityType>
+        <EntityType Name="PEEMP_EMPLE">
+          <Key>
+            <PropertyRef Name="PEEMP_CODIGO" />
+          </Key>
+          <Property Name="PEEMP_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="PEDEP_CODIGO" Type="String" MaxLength="3" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="PEROL_CODIGO" Type="String" MaxLength="3" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="PEPER_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="AENOT_NOTA" Relationship="Self.FK_AENOT_NO_AR_PEEMP__PEEMP_EM" FromRole="PEEMP_EMPLE" ToRole="AENOT_NOTA" />
+          <NavigationProperty Name="AEPER_PERI" Relationship="Self.FK_AEPER_PE_AR_PEEMP__PEEMP_EM" FromRole="PEEMP_EMPLE" ToRole="AEPER_PERI" />
+          <NavigationProperty Name="FECAF_CABFAC" Relationship="Self.FK_FECAF_CA_FR_PEEMP__PEEMP_EM" FromRole="PEEMP_EMPLE" ToRole="FECAF_CABFAC" />
+          <NavigationProperty Name="PEPER_PERS" Relationship="Self.FK_PEEMP_EM_PR_PEPER__PEPER_PE" FromRole="PEEMP_EMPLE" ToRole="PEPER_PERS" />
+          <NavigationProperty Name="PEROL_ROLES" Relationship="Self.FK_PEEMP_EM_PR_PEROL__PEROL_RO" FromRole="PEEMP_EMPLE" ToRole="PEROL_ROLES" />
+        </EntityType>
+        <EntityType Name="PEESC_ESTCIV">
+          <Key>
+            <PropertyRef Name="PEESC_CODIGO" />
+          </Key>
+          <Property Name="PEESC_CODIGO" Type="String" MaxLength="3" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="PEESC_DESCRI" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="PEPER_PERS" Relationship="Self.FK_PEPER_PE_PR_PEESC__PEESC_ES" FromRole="PEESC_ESTCIV" ToRole="PEPER_PERS" />
+        </EntityType>
+        <EntityType Name="PEPER_PERS">
+          <Key>
+            <PropertyRef Name="PEPER_CODIGO" />
+          </Key>
+          <Property Name="PEPER_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="PSEX_CODIGO" Type="String" MaxLength="1" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="PEESC_CODIGO" Type="String" MaxLength="3" FixedLength="true" Unicode="false" />
+          <Property Name="PEPER_NOMBRE" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PEPER_APELLIDO" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PEPER_CEDULA" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="PEPER_FECHANACI" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="PEPER_CARGAS" Type="Decimal" Precision="2" Scale="0" Nullable="false" />
+          <Property Name="PEPER_DIRECCION" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PEPER_CELULAR" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="PEPER_TELDOM" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="PEPER_EMAIL" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="AEEST_ESTU" Relationship="Self.FK_AEEST_ES_PR_PEPER__PEPER_PE" FromRole="PEPER_PERS" ToRole="AEEST_ESTU" />
+          <NavigationProperty Name="PEEMP_EMPLE" Relationship="Self.FK_PEEMP_EM_PR_PEPER__PEPER_PE" FromRole="PEPER_PERS" ToRole="PEEMP_EMPLE" />
+          <NavigationProperty Name="PEESC_ESTCIV" Relationship="Self.FK_PEPER_PE_PR_PEESC__PEESC_ES" FromRole="PEPER_PERS" ToRole="PEESC_ESTCIV" />
+          <NavigationProperty Name="PSEX_SEXO" Relationship="Self.FK_PEPER_PE_PR_PESEX__PSEX_SEX" FromRole="PEPER_PERS" ToRole="PSEX_SEXO" />
+          <NavigationProperty Name="XEUSU_USUAR" Relationship="Self.FK_XEUSU_US_XR_PEPER__PEPER_PE" FromRole="PEPER_PERS" ToRole="XEUSU_USUAR" />
+        </EntityType>
+        <EntityType Name="PEROL_ROLES">
+          <Key>
+            <PropertyRef Name="PEDEP_CODIGO" />
+            <PropertyRef Name="PEROL_CODIGO" />
+          </Key>
+          <Property Name="PEDEP_CODIGO" Type="String" MaxLength="3" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="PEROL_CODIGO" Type="String" MaxLength="3" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="PEROL_DESCRI" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="PEDEP_DEPAR" Relationship="Self.FK_PEROL_RO_PR_PEDEP__PEDEP_DE" FromRole="PEROL_ROLES" ToRole="PEDEP_DEPAR" />
+          <NavigationProperty Name="PEEMP_EMPLE" Relationship="Self.FK_PEEMP_EM_PR_PEROL__PEROL_RO" FromRole="PEROL_ROLES" ToRole="PEEMP_EMPLE" />
+        </EntityType>
+        <EntityType Name="PSEX_SEXO">
+          <Key>
+            <PropertyRef Name="PSEX_CODIGO" />
+          </Key>
+          <Property Name="PSEX_CODIGO" Type="String" MaxLength="1" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="PSEX_DESCRI" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="PEPER_PERS" Relationship="Self.FK_PEPER_PE_PR_PESEX__PSEX_SEX" FromRole="PSEX_SEXO" ToRole="PEPER_PERS" />
+        </EntityType>
+        <EntityType Name="XEEST_ESTAD">
+          <Key>
+            <PropertyRef Name="XEEST_CODIGO" />
+          </Key>
+          <Property Name="XEEST_CODIGO" Type="String" MaxLength="1" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="XEEST_DESCRI" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="XEUSU_USUAR" Relationship="Self.FK_XEUSU_US_XR_XEEST__XEEST_ES" FromRole="XEEST_ESTAD" ToRole="XEUSU_USUAR" />
+        </EntityType>
+        <EntityType Name="XEOPC_OPCIO">
+          <Key>
+            <PropertyRef Name="XEOPC_CODIGO" />
+          </Key>
+          <Property Name="XEOPC_CODIGO" Type="String" MaxLength="3" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="XESIS_CODIGO" Type="String" MaxLength="1" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="XEOPC_DESCRI" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="XESIS_SISTE" Relationship="Self.FK_XEOPC_OP_XR_XESIS__XESIS_SI" FromRole="XEOPC_OPCIO" ToRole="XESIS_SISTE" />
+          <NavigationProperty Name="XEOXP_OPCPE" Relationship="Self.FK_XEOXP_OP_XR_XEOPC__XEOPC_OP" FromRole="XEOPC_OPCIO" ToRole="XEOXP_OPCPE" />
+        </EntityType>
+        <EntityType Name="XEOXP_OPCPE">
+          <Key>
+            <PropertyRef Name="XEOPC_CODIGO" />
+            <PropertyRef Name="XEPER_CODIGO" />
+            <PropertyRef Name="XEOXP_FECASI" />
+          </Key>
+          <Property Name="XEOPC_CODIGO" Type="String" MaxLength="3" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="XEPER_CODIGO" Type="String" MaxLength="8" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="XEOXP_FECASI" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="XEOXP_FECRET" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="XEOPC_OPCIO" Relationship="Self.FK_XEOXP_OP_XR_XEOPC__XEOPC_OP" FromRole="XEOXP_OPCPE" ToRole="XEOPC_OPCIO" />
+          <NavigationProperty Name="XEPER_PERFI" Relationship="Self.FK_XEOXP_OP_XR_XEPER__XEPER_PE" FromRole="XEOXP_OPCPE" ToRole="XEPER_PERFI" />
+        </EntityType>
+        <EntityType Name="XEPER_PERFI">
+          <Key>
+            <PropertyRef Name="XEPER_CODIGO" />
+          </Key>
+          <Property Name="XEPER_CODIGO" Type="String" MaxLength="8" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="XEPER_DESCRI" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="XEPER_OBSER" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="XEOXP_OPCPE" Relationship="Self.FK_XEOXP_OP_XR_XEPER__XEPER_PE" FromRole="XEPER_PERFI" ToRole="XEOXP_OPCPE" />
+          <NavigationProperty Name="XEUXP_USUPE" Relationship="Self.FK_XEUXP_US_XR_XEPER__XEPER_PE" FromRole="XEPER_PERFI" ToRole="XEUXP_USUPE" />
+        </EntityType>
+        <EntityType Name="XESIS_SISTE">
+          <Key>
+            <PropertyRef Name="XESIS_CODIGO" />
+          </Key>
+          <Property Name="XESIS_CODIGO" Type="String" MaxLength="1" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="XESIS_DESCRI" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="XEOPC_OPCIO" Relationship="Self.FK_XEOPC_OP_XR_XESIS__XESIS_SI" FromRole="XESIS_SISTE" ToRole="XEOPC_OPCIO" />
+        </EntityType>
+        <EntityType Name="XEUSU_USUAR">
+          <Key>
+            <PropertyRef Name="XEUSU_LOGIN" />
+          </Key>
+          <Property Name="XEUSU_LOGIN" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="XEUSU_PASWD" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="XEEST_CODIGO" Type="String" MaxLength="1" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="PEPER_CODIGO" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="XEUSU_FECCRE" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="XEUSU_FECMOD" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="XEUSU_PIEFIR" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="XEUSU_TOKEN_REC" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="XEUSU_FEC_EXP_TOK" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="PEPER_PERS" Relationship="Self.FK_XEUSU_US_XR_PEPER__PEPER_PE" FromRole="XEUSU_USUAR" ToRole="PEPER_PERS" />
+          <NavigationProperty Name="XEEST_ESTAD" Relationship="Self.FK_XEUSU_US_XR_XEEST__XEEST_ES" FromRole="XEUSU_USUAR" ToRole="XEEST_ESTAD" />
+          <NavigationProperty Name="XEUXP_USUPE" Relationship="Self.FK_XEUXP_US_XR_XEUSU__XEUSU_US" FromRole="XEUSU_USUAR" ToRole="XEUXP_USUPE" />
+        </EntityType>
+        <EntityType Name="XEUXP_USUPE">
+          <Key>
+            <PropertyRef Name="XEUSU_LOGIN" />
+            <PropertyRef Name="XEPER_CODIGO" />
+            <PropertyRef Name="XEUXP_FECASI" />
+          </Key>
+          <Property Name="XEUSU_LOGIN" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="XEPER_CODIGO" Type="String" MaxLength="8" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="XEUXP_FECASI" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="XEUXP_FECRET" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="XEPER_PERFI" Relationship="Self.FK_XEUXP_US_XR_XEPER__XEPER_PE" FromRole="XEUXP_USUPE" ToRole="XEPER_PERFI" />
+          <NavigationProperty Name="XEUSU_USUAR" Relationship="Self.FK_XEUXP_US_XR_XEUSU__XEUSU_US" FromRole="XEUXP_USUPE" ToRole="XEUSU_USUAR" />
+        </EntityType>
+        <Association Name="FK_AAMAT_MA_ESTU_MATR_AEEST_ES">
+          <End Role="AEEST_ESTU" Type="Self.AEEST_ESTU" Multiplicity="1" />
+          <End Role="AAMAT_MATR" Type="Self.AAMAT_MATR" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEEST_ESTU">
+              <PropertyRef Name="AEEST_CODIGO" />
+            </Principal>
+            <Dependent Role="AAMAT_MATR">
+              <PropertyRef Name="AEEST_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AAMAT_MA_GRUP_MATR_AEGRU_GR">
+          <End Role="AEGRU_GRUP" Type="Self.AEGRU_GRUP" Multiplicity="1" />
+          <End Role="AAMAT_MATR" Type="Self.AAMAT_MATR" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEGRU_GRUP">
+              <PropertyRef Name="AEASI_CODIGO" />
+              <PropertyRef Name="AEGRU_CODIGO" />
+            </Principal>
+            <Dependent Role="AAMAT_MATR">
+              <PropertyRef Name="AEASI_CODIGO" />
+              <PropertyRef Name="AEGRU_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AANIV_NV_ASIG_NVEL_AEASI_AS">
+          <End Role="AEASI_ASIG" Type="Self.AEASI_ASIG" Multiplicity="1" />
+          <End Role="AANIV_NVEL" Type="Self.AANIV_NVEL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEASI_ASIG">
+              <PropertyRef Name="AEASI_CODIGO" />
+            </Principal>
+            <Dependent Role="AANIV_NVEL">
+              <PropertyRef Name="AEASI_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AANIV_NV_CARR_NVEL_AECAR_CA">
+          <End Role="AECAR_CARR" Type="Self.AECAR_CARR" Multiplicity="1" />
+          <End Role="AANIV_NVEL" Type="Self.AANIV_NVEL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AECAR_CARR">
+              <PropertyRef Name="AECAR_CODIGO" />
+            </Principal>
+            <Dependent Role="AANIV_NVEL">
+              <PropertyRef Name="AECAR_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AEASI_AS_AR_AEARE__AEARE_AR">
+          <End Role="AEARE_AREA" Type="Self.AEARE_AREA" Multiplicity="0..1" />
+          <End Role="AEASI_ASIG" Type="Self.AEASI_ASIG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEARE_AREA">
+              <PropertyRef Name="AEARE_CODIGO" />
+            </Principal>
+            <Dependent Role="AEASI_ASIG">
+              <PropertyRef Name="AEARE_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AEGRU_GR_AR_AEASI__AEASI_AS">
+          <End Role="AEASI_ASIG" Type="Self.AEASI_ASIG" Multiplicity="1" />
+          <End Role="AEGRU_GRUP" Type="Self.AEGRU_GRUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEASI_ASIG">
+              <PropertyRef Name="AEASI_CODIGO" />
+            </Principal>
+            <Dependent Role="AEGRU_GRUP">
+              <PropertyRef Name="AEASI_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AEGRU_GR_AR_AEAUL__AEAUL_AU">
+          <End Role="AEAUL_AULA" Type="Self.AEAUL_AULA" Multiplicity="1" />
+          <End Role="AEGRU_GRUP" Type="Self.AEGRU_GRUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEAUL_AULA">
+              <PropertyRef Name="AEAUL_CODIGO" />
+            </Principal>
+            <Dependent Role="AEGRU_GRUP">
+              <PropertyRef Name="AEAUL_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AEEST_ES_AR_AECAR__AECAR_CA">
+          <End Role="AECAR_CARR" Type="Self.AECAR_CARR" Multiplicity="0..1" />
+          <End Role="AEEST_ESTU" Type="Self.AEEST_ESTU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AECAR_CARR">
+              <PropertyRef Name="AECAR_CODIGO" />
+            </Principal>
+            <Dependent Role="AEEST_ESTU">
+              <PropertyRef Name="AECAR_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AEEST_ES_PR_PEPER__PEPER_PE">
+          <End Role="PEPER_PERS" Type="Self.PEPER_PERS" Multiplicity="1" />
+          <End Role="AEEST_ESTU" Type="Self.AEEST_ESTU" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PEPER_PERS">
+              <PropertyRef Name="PEPER_CODIGO" />
+            </Principal>
+            <Dependent Role="AEEST_ESTU">
+              <PropertyRef Name="PEPER_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AENOT_NO_AR_AEEST__AEEST_ES">
+          <End Role="AEEST_ESTU" Type="Self.AEEST_ESTU" Multiplicity="1" />
+          <End Role="AENOT_NOTA" Type="Self.AENOT_NOTA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEEST_ESTU">
+              <PropertyRef Name="AEEST_CODIGO" />
+            </Principal>
+            <Dependent Role="AENOT_NOTA">
+              <PropertyRef Name="AEEST_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FECAF_CA_FR_AEEST__AEEST_ES">
+          <End Role="AEEST_ESTU" Type="Self.AEEST_ESTU" Multiplicity="1" />
+          <End Role="FECAF_CABFAC" Type="Self.FECAF_CABFAC" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEEST_ESTU">
+              <PropertyRef Name="AEEST_CODIGO" />
+            </Principal>
+            <Dependent Role="FECAF_CABFAC">
+              <PropertyRef Name="AEEST_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AEGRU_GR_AR_AEHOR__AEHOR_HO">
+          <End Role="AEHOR_HORA" Type="Self.AEHOR_HORA" Multiplicity="1" />
+          <End Role="AEGRU_GRUP" Type="Self.AEGRU_GRUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEHOR_HORA">
+              <PropertyRef Name="AEHOR_CODIGO" />
+            </Principal>
+            <Dependent Role="AEGRU_GRUP">
+              <PropertyRef Name="AEHOR_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AEGRU_GR_AR_AEPER__AEPER_PE">
+          <End Role="AEPER_PERI" Type="Self.AEPER_PERI" Multiplicity="1" />
+          <End Role="AEGRU_GRUP" Type="Self.AEGRU_GRUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEPER_PERI">
+              <PropertyRef Name="AEPER_CODIGOPERI" />
+            </Principal>
+            <Dependent Role="AEGRU_GRUP">
+              <PropertyRef Name="AEPER_CODIGOPERI" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AENOT_NO_AR_AEGRU__AEGRU_GR">
+          <End Role="AEGRU_GRUP" Type="Self.AEGRU_GRUP" Multiplicity="0..1" />
+          <End Role="AENOT_NOTA" Type="Self.AENOT_NOTA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AEGRU_GRUP">
+              <PropertyRef Name="AEASI_CODIGO" />
+              <PropertyRef Name="AEGRU_CODIGO" />
+            </Principal>
+            <Dependent Role="AENOT_NOTA">
+              <PropertyRef Name="AEASI_CODIGO" />
+              <PropertyRef Name="AEGRU_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AENOT_NO_AR_PEEMP__PEEMP_EM">
+          <End Role="PEEMP_EMPLE" Type="Self.PEEMP_EMPLE" Multiplicity="1" />
+          <End Role="AENOT_NOTA" Type="Self.AENOT_NOTA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PEEMP_EMPLE">
+              <PropertyRef Name="PEEMP_CODIGO" />
+            </Principal>
+            <Dependent Role="AENOT_NOTA">
+              <PropertyRef Name="PEEMP_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AEPER_PE_AR_PEEMP__PEEMP_EM">
+          <End Role="PEEMP_EMPLE" Type="Self.PEEMP_EMPLE" Multiplicity="0..1" />
+          <End Role="AEPER_PERI" Type="Self.AEPER_PERI" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PEEMP_EMPLE">
+              <PropertyRef Name="PEEMP_CODIGO" />
+            </Principal>
+            <Dependent Role="AEPER_PERI">
+              <PropertyRef Name="PEEMP_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FECAF_CA_FR_FEBEC__FEBEC_BE">
+          <End Role="FEBEC_BECA" Type="Self.FEBEC_BECA" Multiplicity="0..1" />
+          <End Role="FECAF_CABFAC" Type="Self.FECAF_CABFAC" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FEBEC_BECA">
+              <PropertyRef Name="FEBEC_CODIGOBECA" />
+            </Principal>
+            <Dependent Role="FECAF_CABFAC">
+              <PropertyRef Name="FEBEC_CODIGOBECA" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FECAF_CA_FR_PEEMP__PEEMP_EM">
+          <End Role="PEEMP_EMPLE" Type="Self.PEEMP_EMPLE" Multiplicity="1" />
+          <End Role="FECAF_CABFAC" Type="Self.FECAF_CABFAC" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PEEMP_EMPLE">
+              <PropertyRef Name="PEEMP_CODIGO" />
+            </Principal>
+            <Dependent Role="FECAF_CABFAC">
+              <PropertyRef Name="PEEMP_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FEDET_DE_FR_FECAF__FECAF_CA">
+          <End Role="FECAF_CABFAC" Type="Self.FECAF_CABFAC" Multiplicity="1" />
+          <End Role="FEDET_DETA" Type="Self.FEDET_DETA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FECAF_CABFAC">
+              <PropertyRef Name="FECAF_NUMFAC" />
+            </Principal>
+            <Dependent Role="FEDET_DETA">
+              <PropertyRef Name="FECAF_NUMFAC" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FEPAG_PA_FR_FECAF__FECAF_CA">
+          <End Role="FECAF_CABFAC" Type="Self.FECAF_CABFAC" Multiplicity="1" />
+          <End Role="FEPAG_PAGO" Type="Self.FEPAG_PAGO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FECAF_CABFAC">
+              <PropertyRef Name="FECAF_NUMFAC" />
+            </Principal>
+            <Dependent Role="FEPAG_PAGO">
+              <PropertyRef Name="FECAF_NUMFAC" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FEDET_DE_FR_FECPO__FECPO_CP">
+          <End Role="FECPO_CPAG" Type="Self.FECPO_CPAG" Multiplicity="1" />
+          <End Role="FEDET_DETA" Type="Self.FEDET_DETA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FECPO_CPAG">
+              <PropertyRef Name="FECPO_CODIGO" />
+            </Principal>
+            <Dependent Role="FEDET_DETA">
+              <PropertyRef Name="FECPO_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FEFPG_FP_FR_FEPAG__FEPAG_PA">
+          <End Role="FEPAG_PAGO" Type="Self.FEPAG_PAGO" Multiplicity="0..1" />
+          <End Role="FEFPG_FPAG" Type="Self.FEFPG_FPAG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FEPAG_PAGO">
+              <PropertyRef Name="FEPAG_COIDGO" />
+            </Principal>
+            <Dependent Role="FEFPG_FPAG">
+              <PropertyRef Name="FEPAG_COIDGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PEROL_RO_PR_PEDEP__PEDEP_DE">
+          <End Role="PEDEP_DEPAR" Type="Self.PEDEP_DEPAR" Multiplicity="1" />
+          <End Role="PEROL_ROLES" Type="Self.PEROL_ROLES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PEDEP_DEPAR">
+              <PropertyRef Name="PEDEP_CODIGO" />
+            </Principal>
+            <Dependent Role="PEROL_ROLES">
+              <PropertyRef Name="PEDEP_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PEEMP_EM_PR_PEPER__PEPER_PE">
+          <End Role="PEPER_PERS" Type="Self.PEPER_PERS" Multiplicity="1" />
+          <End Role="PEEMP_EMPLE" Type="Self.PEEMP_EMPLE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PEPER_PERS">
+              <PropertyRef Name="PEPER_CODIGO" />
+            </Principal>
+            <Dependent Role="PEEMP_EMPLE">
+              <PropertyRef Name="PEPER_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PEEMP_EM_PR_PEROL__PEROL_RO">
+          <End Role="PEROL_ROLES" Type="Self.PEROL_ROLES" Multiplicity="1" />
+          <End Role="PEEMP_EMPLE" Type="Self.PEEMP_EMPLE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PEROL_ROLES">
+              <PropertyRef Name="PEDEP_CODIGO" />
+              <PropertyRef Name="PEROL_CODIGO" />
+            </Principal>
+            <Dependent Role="PEEMP_EMPLE">
+              <PropertyRef Name="PEDEP_CODIGO" />
+              <PropertyRef Name="PEROL_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PEPER_PE_PR_PEESC__PEESC_ES">
+          <End Role="PEESC_ESTCIV" Type="Self.PEESC_ESTCIV" Multiplicity="0..1" />
+          <End Role="PEPER_PERS" Type="Self.PEPER_PERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PEESC_ESTCIV">
+              <PropertyRef Name="PEESC_CODIGO" />
+            </Principal>
+            <Dependent Role="PEPER_PERS">
+              <PropertyRef Name="PEESC_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PEPER_PE_PR_PESEX__PSEX_SEX">
+          <End Role="PSEX_SEXO" Type="Self.PSEX_SEXO" Multiplicity="1" />
+          <End Role="PEPER_PERS" Type="Self.PEPER_PERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PSEX_SEXO">
+              <PropertyRef Name="PSEX_CODIGO" />
+            </Principal>
+            <Dependent Role="PEPER_PERS">
+              <PropertyRef Name="PSEX_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_XEUSU_US_XR_PEPER__PEPER_PE">
+          <End Role="PEPER_PERS" Type="Self.PEPER_PERS" Multiplicity="1" />
+          <End Role="XEUSU_USUAR" Type="Self.XEUSU_USUAR" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PEPER_PERS">
+              <PropertyRef Name="PEPER_CODIGO" />
+            </Principal>
+            <Dependent Role="XEUSU_USUAR">
+              <PropertyRef Name="PEPER_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_XEUSU_US_XR_XEEST__XEEST_ES">
+          <End Role="XEEST_ESTAD" Type="Self.XEEST_ESTAD" Multiplicity="1" />
+          <End Role="XEUSU_USUAR" Type="Self.XEUSU_USUAR" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="XEEST_ESTAD">
+              <PropertyRef Name="XEEST_CODIGO" />
+            </Principal>
+            <Dependent Role="XEUSU_USUAR">
+              <PropertyRef Name="XEEST_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_XEOPC_OP_XR_XESIS__XESIS_SI">
+          <End Role="XESIS_SISTE" Type="Self.XESIS_SISTE" Multiplicity="1" />
+          <End Role="XEOPC_OPCIO" Type="Self.XEOPC_OPCIO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="XESIS_SISTE">
+              <PropertyRef Name="XESIS_CODIGO" />
+            </Principal>
+            <Dependent Role="XEOPC_OPCIO">
+              <PropertyRef Name="XESIS_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_XEOXP_OP_XR_XEOPC__XEOPC_OP">
+          <End Role="XEOPC_OPCIO" Type="Self.XEOPC_OPCIO" Multiplicity="1" />
+          <End Role="XEOXP_OPCPE" Type="Self.XEOXP_OPCPE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="XEOPC_OPCIO">
+              <PropertyRef Name="XEOPC_CODIGO" />
+            </Principal>
+            <Dependent Role="XEOXP_OPCPE">
+              <PropertyRef Name="XEOPC_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_XEOXP_OP_XR_XEPER__XEPER_PE">
+          <End Role="XEPER_PERFI" Type="Self.XEPER_PERFI" Multiplicity="1" />
+          <End Role="XEOXP_OPCPE" Type="Self.XEOXP_OPCPE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="XEPER_PERFI">
+              <PropertyRef Name="XEPER_CODIGO" />
+            </Principal>
+            <Dependent Role="XEOXP_OPCPE">
+              <PropertyRef Name="XEPER_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_XEUXP_US_XR_XEPER__XEPER_PE">
+          <End Role="XEPER_PERFI" Type="Self.XEPER_PERFI" Multiplicity="1" />
+          <End Role="XEUXP_USUPE" Type="Self.XEUXP_USUPE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="XEPER_PERFI">
+              <PropertyRef Name="XEPER_CODIGO" />
+            </Principal>
+            <Dependent Role="XEUXP_USUPE">
+              <PropertyRef Name="XEPER_CODIGO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_XEUXP_US_XR_XEUSU__XEUSU_US">
+          <End Role="XEUSU_USUAR" Type="Self.XEUSU_USUAR" Multiplicity="1" />
+          <End Role="XEUXP_USUPE" Type="Self.XEUXP_USUPE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="XEUSU_USUAR">
+              <PropertyRef Name="XEUSU_LOGIN" />
+            </Principal>
+            <Dependent Role="XEUXP_USUPE">
+              <PropertyRef Name="XEUSU_LOGIN" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AAREQ_REQI">
+          <End Role="AEASI_ASIG" Type="Self.AEASI_ASIG" Multiplicity="*" />
+          <End Role="AEASI_ASIG1" Type="Self.AEASI_ASIG" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="Monster_UniversityEntities1" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="AAMAT_MATR" EntityType="Self.AAMAT_MATR" />
+          <EntitySet Name="AANIV_NVEL" EntityType="Self.AANIV_NVEL" />
+          <EntitySet Name="AEARE_AREA" EntityType="Self.AEARE_AREA" />
+          <EntitySet Name="AEASI_ASIG" EntityType="Self.AEASI_ASIG" />
+          <EntitySet Name="AEAUL_AULA" EntityType="Self.AEAUL_AULA" />
+          <EntitySet Name="AECAR_CARR" EntityType="Self.AECAR_CARR" />
+          <EntitySet Name="AEEST_ESTU" EntityType="Self.AEEST_ESTU" />
+          <EntitySet Name="AEGRU_GRUP" EntityType="Self.AEGRU_GRUP" />
+          <EntitySet Name="AEHOR_HORA" EntityType="Self.AEHOR_HORA" />
+          <EntitySet Name="AENOT_NOTA" EntityType="Self.AENOT_NOTA" />
+          <EntitySet Name="AEPER_PERI" EntityType="Self.AEPER_PERI" />
+          <EntitySet Name="FEBEC_BECA" EntityType="Self.FEBEC_BECA" />
+          <EntitySet Name="FECAF_CABFAC" EntityType="Self.FECAF_CABFAC" />
+          <EntitySet Name="FECPO_CPAG" EntityType="Self.FECPO_CPAG" />
+          <EntitySet Name="FEDET_DETA" EntityType="Self.FEDET_DETA" />
+          <EntitySet Name="FEFPG_FPAG" EntityType="Self.FEFPG_FPAG" />
+          <EntitySet Name="FEPAG_PAGO" EntityType="Self.FEPAG_PAGO" />
+          <EntitySet Name="PEDEP_DEPAR" EntityType="Self.PEDEP_DEPAR" />
+          <EntitySet Name="PEEMP_EMPLE" EntityType="Self.PEEMP_EMPLE" />
+          <EntitySet Name="PEESC_ESTCIV" EntityType="Self.PEESC_ESTCIV" />
+          <EntitySet Name="PEPER_PERS" EntityType="Self.PEPER_PERS" />
+          <EntitySet Name="PEROL_ROLES" EntityType="Self.PEROL_ROLES" />
+          <EntitySet Name="PSEX_SEXO" EntityType="Self.PSEX_SEXO" />
+          <EntitySet Name="XEEST_ESTAD" EntityType="Self.XEEST_ESTAD" />
+          <EntitySet Name="XEOPC_OPCIO" EntityType="Self.XEOPC_OPCIO" />
+          <EntitySet Name="XEOXP_OPCPE" EntityType="Self.XEOXP_OPCPE" />
+          <EntitySet Name="XEPER_PERFI" EntityType="Self.XEPER_PERFI" />
+          <EntitySet Name="XESIS_SISTE" EntityType="Self.XESIS_SISTE" />
+          <EntitySet Name="XEUSU_USUAR" EntityType="Self.XEUSU_USUAR" />
+          <EntitySet Name="XEUXP_USUPE" EntityType="Self.XEUXP_USUPE" />
+          <AssociationSet Name="FK_AAMAT_MA_ESTU_MATR_AEEST_ES" Association="Self.FK_AAMAT_MA_ESTU_MATR_AEEST_ES">
+            <End Role="AEEST_ESTU" EntitySet="AEEST_ESTU" />
+            <End Role="AAMAT_MATR" EntitySet="AAMAT_MATR" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AAMAT_MA_GRUP_MATR_AEGRU_GR" Association="Self.FK_AAMAT_MA_GRUP_MATR_AEGRU_GR">
+            <End Role="AEGRU_GRUP" EntitySet="AEGRU_GRUP" />
+            <End Role="AAMAT_MATR" EntitySet="AAMAT_MATR" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AANIV_NV_ASIG_NVEL_AEASI_AS" Association="Self.FK_AANIV_NV_ASIG_NVEL_AEASI_AS">
+            <End Role="AEASI_ASIG" EntitySet="AEASI_ASIG" />
+            <End Role="AANIV_NVEL" EntitySet="AANIV_NVEL" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AANIV_NV_CARR_NVEL_AECAR_CA" Association="Self.FK_AANIV_NV_CARR_NVEL_AECAR_CA">
+            <End Role="AECAR_CARR" EntitySet="AECAR_CARR" />
+            <End Role="AANIV_NVEL" EntitySet="AANIV_NVEL" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AEASI_AS_AR_AEARE__AEARE_AR" Association="Self.FK_AEASI_AS_AR_AEARE__AEARE_AR">
+            <End Role="AEARE_AREA" EntitySet="AEARE_AREA" />
+            <End Role="AEASI_ASIG" EntitySet="AEASI_ASIG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AEGRU_GR_AR_AEASI__AEASI_AS" Association="Self.FK_AEGRU_GR_AR_AEASI__AEASI_AS">
+            <End Role="AEASI_ASIG" EntitySet="AEASI_ASIG" />
+            <End Role="AEGRU_GRUP" EntitySet="AEGRU_GRUP" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AEGRU_GR_AR_AEAUL__AEAUL_AU" Association="Self.FK_AEGRU_GR_AR_AEAUL__AEAUL_AU">
+            <End Role="AEAUL_AULA" EntitySet="AEAUL_AULA" />
+            <End Role="AEGRU_GRUP" EntitySet="AEGRU_GRUP" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AEEST_ES_AR_AECAR__AECAR_CA" Association="Self.FK_AEEST_ES_AR_AECAR__AECAR_CA">
+            <End Role="AECAR_CARR" EntitySet="AECAR_CARR" />
+            <End Role="AEEST_ESTU" EntitySet="AEEST_ESTU" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AEEST_ES_PR_PEPER__PEPER_PE" Association="Self.FK_AEEST_ES_PR_PEPER__PEPER_PE">
+            <End Role="PEPER_PERS" EntitySet="PEPER_PERS" />
+            <End Role="AEEST_ESTU" EntitySet="AEEST_ESTU" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AENOT_NO_AR_AEEST__AEEST_ES" Association="Self.FK_AENOT_NO_AR_AEEST__AEEST_ES">
+            <End Role="AEEST_ESTU" EntitySet="AEEST_ESTU" />
+            <End Role="AENOT_NOTA" EntitySet="AENOT_NOTA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FECAF_CA_FR_AEEST__AEEST_ES" Association="Self.FK_FECAF_CA_FR_AEEST__AEEST_ES">
+            <End Role="AEEST_ESTU" EntitySet="AEEST_ESTU" />
+            <End Role="FECAF_CABFAC" EntitySet="FECAF_CABFAC" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AEGRU_GR_AR_AEHOR__AEHOR_HO" Association="Self.FK_AEGRU_GR_AR_AEHOR__AEHOR_HO">
+            <End Role="AEHOR_HORA" EntitySet="AEHOR_HORA" />
+            <End Role="AEGRU_GRUP" EntitySet="AEGRU_GRUP" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AEGRU_GR_AR_AEPER__AEPER_PE" Association="Self.FK_AEGRU_GR_AR_AEPER__AEPER_PE">
+            <End Role="AEPER_PERI" EntitySet="AEPER_PERI" />
+            <End Role="AEGRU_GRUP" EntitySet="AEGRU_GRUP" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AENOT_NO_AR_AEGRU__AEGRU_GR" Association="Self.FK_AENOT_NO_AR_AEGRU__AEGRU_GR">
+            <End Role="AEGRU_GRUP" EntitySet="AEGRU_GRUP" />
+            <End Role="AENOT_NOTA" EntitySet="AENOT_NOTA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AENOT_NO_AR_PEEMP__PEEMP_EM" Association="Self.FK_AENOT_NO_AR_PEEMP__PEEMP_EM">
+            <End Role="PEEMP_EMPLE" EntitySet="PEEMP_EMPLE" />
+            <End Role="AENOT_NOTA" EntitySet="AENOT_NOTA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AEPER_PE_AR_PEEMP__PEEMP_EM" Association="Self.FK_AEPER_PE_AR_PEEMP__PEEMP_EM">
+            <End Role="PEEMP_EMPLE" EntitySet="PEEMP_EMPLE" />
+            <End Role="AEPER_PERI" EntitySet="AEPER_PERI" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FECAF_CA_FR_FEBEC__FEBEC_BE" Association="Self.FK_FECAF_CA_FR_FEBEC__FEBEC_BE">
+            <End Role="FEBEC_BECA" EntitySet="FEBEC_BECA" />
+            <End Role="FECAF_CABFAC" EntitySet="FECAF_CABFAC" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FECAF_CA_FR_PEEMP__PEEMP_EM" Association="Self.FK_FECAF_CA_FR_PEEMP__PEEMP_EM">
+            <End Role="PEEMP_EMPLE" EntitySet="PEEMP_EMPLE" />
+            <End Role="FECAF_CABFAC" EntitySet="FECAF_CABFAC" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FEDET_DE_FR_FECAF__FECAF_CA" Association="Self.FK_FEDET_DE_FR_FECAF__FECAF_CA">
+            <End Role="FECAF_CABFAC" EntitySet="FECAF_CABFAC" />
+            <End Role="FEDET_DETA" EntitySet="FEDET_DETA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FEPAG_PA_FR_FECAF__FECAF_CA" Association="Self.FK_FEPAG_PA_FR_FECAF__FECAF_CA">
+            <End Role="FECAF_CABFAC" EntitySet="FECAF_CABFAC" />
+            <End Role="FEPAG_PAGO" EntitySet="FEPAG_PAGO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FEDET_DE_FR_FECPO__FECPO_CP" Association="Self.FK_FEDET_DE_FR_FECPO__FECPO_CP">
+            <End Role="FECPO_CPAG" EntitySet="FECPO_CPAG" />
+            <End Role="FEDET_DETA" EntitySet="FEDET_DETA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FEFPG_FP_FR_FEPAG__FEPAG_PA" Association="Self.FK_FEFPG_FP_FR_FEPAG__FEPAG_PA">
+            <End Role="FEPAG_PAGO" EntitySet="FEPAG_PAGO" />
+            <End Role="FEFPG_FPAG" EntitySet="FEFPG_FPAG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PEROL_RO_PR_PEDEP__PEDEP_DE" Association="Self.FK_PEROL_RO_PR_PEDEP__PEDEP_DE">
+            <End Role="PEDEP_DEPAR" EntitySet="PEDEP_DEPAR" />
+            <End Role="PEROL_ROLES" EntitySet="PEROL_ROLES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PEEMP_EM_PR_PEPER__PEPER_PE" Association="Self.FK_PEEMP_EM_PR_PEPER__PEPER_PE">
+            <End Role="PEPER_PERS" EntitySet="PEPER_PERS" />
+            <End Role="PEEMP_EMPLE" EntitySet="PEEMP_EMPLE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PEEMP_EM_PR_PEROL__PEROL_RO" Association="Self.FK_PEEMP_EM_PR_PEROL__PEROL_RO">
+            <End Role="PEROL_ROLES" EntitySet="PEROL_ROLES" />
+            <End Role="PEEMP_EMPLE" EntitySet="PEEMP_EMPLE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PEPER_PE_PR_PEESC__PEESC_ES" Association="Self.FK_PEPER_PE_PR_PEESC__PEESC_ES">
+            <End Role="PEESC_ESTCIV" EntitySet="PEESC_ESTCIV" />
+            <End Role="PEPER_PERS" EntitySet="PEPER_PERS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PEPER_PE_PR_PESEX__PSEX_SEX" Association="Self.FK_PEPER_PE_PR_PESEX__PSEX_SEX">
+            <End Role="PSEX_SEXO" EntitySet="PSEX_SEXO" />
+            <End Role="PEPER_PERS" EntitySet="PEPER_PERS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_XEUSU_US_XR_PEPER__PEPER_PE" Association="Self.FK_XEUSU_US_XR_PEPER__PEPER_PE">
+            <End Role="PEPER_PERS" EntitySet="PEPER_PERS" />
+            <End Role="XEUSU_USUAR" EntitySet="XEUSU_USUAR" />
+          </AssociationSet>
+          <AssociationSet Name="FK_XEUSU_US_XR_XEEST__XEEST_ES" Association="Self.FK_XEUSU_US_XR_XEEST__XEEST_ES">
+            <End Role="XEEST_ESTAD" EntitySet="XEEST_ESTAD" />
+            <End Role="XEUSU_USUAR" EntitySet="XEUSU_USUAR" />
+          </AssociationSet>
+          <AssociationSet Name="FK_XEOPC_OP_XR_XESIS__XESIS_SI" Association="Self.FK_XEOPC_OP_XR_XESIS__XESIS_SI">
+            <End Role="XESIS_SISTE" EntitySet="XESIS_SISTE" />
+            <End Role="XEOPC_OPCIO" EntitySet="XEOPC_OPCIO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_XEOXP_OP_XR_XEOPC__XEOPC_OP" Association="Self.FK_XEOXP_OP_XR_XEOPC__XEOPC_OP">
+            <End Role="XEOPC_OPCIO" EntitySet="XEOPC_OPCIO" />
+            <End Role="XEOXP_OPCPE" EntitySet="XEOXP_OPCPE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_XEOXP_OP_XR_XEPER__XEPER_PE" Association="Self.FK_XEOXP_OP_XR_XEPER__XEPER_PE">
+            <End Role="XEPER_PERFI" EntitySet="XEPER_PERFI" />
+            <End Role="XEOXP_OPCPE" EntitySet="XEOXP_OPCPE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_XEUXP_US_XR_XEPER__XEPER_PE" Association="Self.FK_XEUXP_US_XR_XEPER__XEPER_PE">
+            <End Role="XEPER_PERFI" EntitySet="XEPER_PERFI" />
+            <End Role="XEUXP_USUPE" EntitySet="XEUXP_USUPE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_XEUXP_US_XR_XEUSU__XEUSU_US" Association="Self.FK_XEUXP_US_XR_XEUSU__XEUSU_US">
+            <End Role="XEUSU_USUAR" EntitySet="XEUSU_USUAR" />
+            <End Role="XEUXP_USUPE" EntitySet="XEUXP_USUPE" />
+          </AssociationSet>
+          <AssociationSet Name="AAREQ_REQI" Association="Self.AAREQ_REQI">
+            <End Role="AEASI_ASIG" EntitySet="AEASI_ASIG" />
+            <End Role="AEASI_ASIG1" EntitySet="AEASI_ASIG" />
+          </AssociationSet>
+          <FunctionImport Name="sp_ValidarAcceso" ReturnType="Collection(Monster_UniversityModel.sp_ValidarAcceso_Result)">
+            <Parameter Name="UsuarioIngresado" Mode="In" Type="String" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="sp_ValidarAcceso_Result">
+          <Property Type="String" Name="XEUSU_LOGIN" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="XEUSU_PASWD" Nullable="false" MaxLength="255" />
+          <Property Type="String" Name="XEEST_CODIGO" Nullable="false" MaxLength="1" />
+          <Property Type="String" Name="PEPER_NOMBRE" Nullable="false" MaxLength="15" />
+          <Property Type="String" Name="PEPER_APELLIDO" Nullable="false" MaxLength="15" />
+          <Property Type="String" Name="PEPER_EMAIL" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="PEROL_CODIGO" Nullable="true" MaxLength="3" />
+          <Property Type="String" Name="PEDEP_CODIGO" Nullable="true" MaxLength="3" />
+          <Property Type="String" Name="AEEST_CODIGO" Nullable="true" MaxLength="10" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Monster_UniversityModelStoreContainer" CdmEntityContainer="Monster_UniversityEntities1">
+          <EntitySetMapping Name="AAMAT_MATR">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.AAMAT_MATR">
+              <MappingFragment StoreEntitySet="AAMAT_MATR">
+                <ScalarProperty Name="AEASI_CODIGO" ColumnName="AEASI_CODIGO" />
+                <ScalarProperty Name="AEGRU_CODIGO" ColumnName="AEGRU_CODIGO" />
+                <ScalarProperty Name="AEEST_CODIGO" ColumnName="AEEST_CODIGO" />
+                <ScalarProperty Name="AAMAT_FECHA" ColumnName="AAMAT_FECHA" />
+                <ScalarProperty Name="AAMAT_ESTADO" ColumnName="AAMAT_ESTADO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AANIV_NVEL">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.AANIV_NVEL">
+              <MappingFragment StoreEntitySet="AANIV_NVEL">
+                <ScalarProperty Name="AECAR_CODIGO" ColumnName="AECAR_CODIGO" />
+                <ScalarProperty Name="AEASI_CODIGO" ColumnName="AEASI_CODIGO" />
+                <ScalarProperty Name="AANIV_NUMERO" ColumnName="AANIV_NUMERO" />
+                <ScalarProperty Name="AANIV_CREDITOS" ColumnName="AANIV_CREDITOS" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AEARE_AREA">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.AEARE_AREA">
+              <MappingFragment StoreEntitySet="AEARE_AREA">
+                <ScalarProperty Name="AEARE_CODIGO" ColumnName="AEARE_CODIGO" />
+                <ScalarProperty Name="AEARE_NOMBRE" ColumnName="AEARE_NOMBRE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AEASI_ASIG">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.AEASI_ASIG">
+              <MappingFragment StoreEntitySet="AEASI_ASIG">
+                <ScalarProperty Name="AEASI_CODIGO" ColumnName="AEASI_CODIGO" />
+                <ScalarProperty Name="AEARE_CODIGO" ColumnName="AEARE_CODIGO" />
+                <ScalarProperty Name="AEASI_NOMBREASIG" ColumnName="AEASI_NOMBREASIG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AEAUL_AULA">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.AEAUL_AULA">
+              <MappingFragment StoreEntitySet="AEAUL_AULA">
+                <ScalarProperty Name="AEAUL_CODIGO" ColumnName="AEAUL_CODIGO" />
+                <ScalarProperty Name="AEAUL_NOMBRE" ColumnName="AEAUL_NOMBRE" />
+                <ScalarProperty Name="AEAUL_CAPACIDAD" ColumnName="AEAUL_CAPACIDAD" />
+                <ScalarProperty Name="AEAUL_UBICACION" ColumnName="AEAUL_UBICACION" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AECAR_CARR">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.AECAR_CARR">
+              <MappingFragment StoreEntitySet="AECAR_CARR">
+                <ScalarProperty Name="AECAR_CODIGO" ColumnName="AECAR_CODIGO" />
+                <ScalarProperty Name="AECAR_NOMBRE" ColumnName="AECAR_NOMBRE" />
+                <ScalarProperty Name="AECAR_DESCRIPCION" ColumnName="AECAR_DESCRIPCION" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AEEST_ESTU">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.AEEST_ESTU">
+              <MappingFragment StoreEntitySet="AEEST_ESTU">
+                <ScalarProperty Name="AEEST_CODIGO" ColumnName="AEEST_CODIGO" />
+                <ScalarProperty Name="AECAR_CODIGO" ColumnName="AECAR_CODIGO" />
+                <ScalarProperty Name="PEPER_CODIGO" ColumnName="PEPER_CODIGO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AEGRU_GRUP">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.AEGRU_GRUP">
+              <MappingFragment StoreEntitySet="AEGRU_GRUP">
+                <ScalarProperty Name="AEASI_CODIGO" ColumnName="AEASI_CODIGO" />
+                <ScalarProperty Name="AEGRU_CODIGO" ColumnName="AEGRU_CODIGO" />
+                <ScalarProperty Name="AEAUL_CODIGO" ColumnName="AEAUL_CODIGO" />
+                <ScalarProperty Name="AEHOR_CODIGO" ColumnName="AEHOR_CODIGO" />
+                <ScalarProperty Name="AEPER_CODIGOPERI" ColumnName="AEPER_CODIGOPERI" />
+                <ScalarProperty Name="AEGRU_CUPOMAX" ColumnName="AEGRU_CUPOMAX" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AEHOR_HORA">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.AEHOR_HORA">
+              <MappingFragment StoreEntitySet="AEHOR_HORA">
+                <ScalarProperty Name="AEHOR_CODIGO" ColumnName="AEHOR_CODIGO" />
+                <ScalarProperty Name="AEHOR_DIASEMANA" ColumnName="AEHOR_DIASEMANA" />
+                <ScalarProperty Name="AEHOR_HORAINICIO" ColumnName="AEHOR_HORAINICIO" />
+                <ScalarProperty Name="AEHOR_HORAFIN" ColumnName="AEHOR_HORAFIN" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AENOT_NOTA">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.AENOT_NOTA">
+              <MappingFragment StoreEntitySet="AENOT_NOTA">
+                <ScalarProperty Name="AEEST_CODIGO" ColumnName="AEEST_CODIGO" />
+                <ScalarProperty Name="PEEMP_CODIGO" ColumnName="PEEMP_CODIGO" />
+                <ScalarProperty Name="AENOT_CODIGO" ColumnName="AENOT_CODIGO" />
+                <ScalarProperty Name="AEASI_CODIGO" ColumnName="AEASI_CODIGO" />
+                <ScalarProperty Name="AEGRU_CODIGO" ColumnName="AEGRU_CODIGO" />
+                <ScalarProperty Name="AENOT_NOTA1" ColumnName="AENOT_NOTA" />
+                <ScalarProperty Name="AENOT_PARCIAL" ColumnName="AENOT_PARCIAL" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AEPER_PERI">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.AEPER_PERI">
+              <MappingFragment StoreEntitySet="AEPER_PERI">
+                <ScalarProperty Name="AEPER_CODIGOPERI" ColumnName="AEPER_CODIGOPERI" />
+                <ScalarProperty Name="PEEMP_CODIGO" ColumnName="PEEMP_CODIGO" />
+                <ScalarProperty Name="AEPER_NOMBREPERI" ColumnName="AEPER_NOMBREPERI" />
+                <ScalarProperty Name="AEPER_FECHAINICIO" ColumnName="AEPER_FECHAINICIO" />
+                <ScalarProperty Name="AEPER_FECHAFIN" ColumnName="AEPER_FECHAFIN" />
+                <ScalarProperty Name="AEPER_ESTADO" ColumnName="AEPER_ESTADO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FEBEC_BECA">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.FEBEC_BECA">
+              <MappingFragment StoreEntitySet="FEBEC_BECA">
+                <ScalarProperty Name="FEBEC_CODIGOBECA" ColumnName="FEBEC_CODIGOBECA" />
+                <ScalarProperty Name="FEBEC_NOMBREBECA" ColumnName="FEBEC_NOMBREBECA" />
+                <ScalarProperty Name="FEBEC_DESCRIPCIONB" ColumnName="FEBEC_DESCRIPCIONB" />
+                <ScalarProperty Name="FEBEC_PORCENTAJE" ColumnName="FEBEC_PORCENTAJE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FECAF_CABFAC">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.FECAF_CABFAC">
+              <MappingFragment StoreEntitySet="FECAF_CABFAC">
+                <ScalarProperty Name="FECAF_NUMFAC" ColumnName="FECAF_NUMFAC" />
+                <ScalarProperty Name="FEBEC_CODIGOBECA" ColumnName="FEBEC_CODIGOBECA" />
+                <ScalarProperty Name="PEEMP_CODIGO" ColumnName="PEEMP_CODIGO" />
+                <ScalarProperty Name="AEEST_CODIGO" ColumnName="AEEST_CODIGO" />
+                <ScalarProperty Name="FECAF_FECEMI" ColumnName="FECAF_FECEMI" />
+                <ScalarProperty Name="FECAF_AUTSRI" ColumnName="FECAF_AUTSRI" />
+                <ScalarProperty Name="FECAF_FEASRI" ColumnName="FECAF_FEASRI" />
+                <ScalarProperty Name="FECAF_IVA" ColumnName="FECAF_IVA" />
+                <ScalarProperty Name="FECAF_DESCUES" ColumnName="FECAF_DESCUES" />
+                <ScalarProperty Name="FECAF_TOTPAG" ColumnName="FECAF_TOTPAG" />
+                <ScalarProperty Name="FECAF_SUBTOT" ColumnName="FECAF_SUBTOT" />
+                <ScalarProperty Name="FECAF_ESTADO" ColumnName="FECAF_ESTADO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FECPO_CPAG">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.FECPO_CPAG">
+              <MappingFragment StoreEntitySet="FECPO_CPAG">
+                <ScalarProperty Name="FECPO_CODIGO" ColumnName="FECPO_CODIGO" />
+                <ScalarProperty Name="FECPO_NOMBRE" ColumnName="FECPO_NOMBRE" />
+                <ScalarProperty Name="FECPO_DESCRIPCION" ColumnName="FECPO_DESCRIPCION" />
+                <ScalarProperty Name="FECPO_VALOR" ColumnName="FECPO_VALOR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FEDET_DETA">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.FEDET_DETA">
+              <MappingFragment StoreEntitySet="FEDET_DETA">
+                <ScalarProperty Name="FEDET_CODIGO" ColumnName="FEDET_CODIGO" />
+                <ScalarProperty Name="FECAF_NUMFAC" ColumnName="FECAF_NUMFAC" />
+                <ScalarProperty Name="FECPO_CODIGO" ColumnName="FECPO_CODIGO" />
+                <ScalarProperty Name="FEDET_CANTIDAD" ColumnName="FEDET_CANTIDAD" />
+                <ScalarProperty Name="FEDET_TOTAL" ColumnName="FEDET_TOTAL" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FEFPG_FPAG">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.FEFPG_FPAG">
+              <MappingFragment StoreEntitySet="FEFPG_FPAG">
+                <ScalarProperty Name="FEFPG_CODIGO" ColumnName="FEFPG_CODIGO" />
+                <ScalarProperty Name="FEPAG_COIDGO" ColumnName="FEPAG_COIDGO" />
+                <ScalarProperty Name="FEFPG_NOMBRE" ColumnName="FEFPG_NOMBRE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FEPAG_PAGO">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.FEPAG_PAGO">
+              <MappingFragment StoreEntitySet="FEPAG_PAGO">
+                <ScalarProperty Name="FEPAG_COIDGO" ColumnName="FEPAG_COIDGO" />
+                <ScalarProperty Name="FECAF_NUMFAC" ColumnName="FECAF_NUMFAC" />
+                <ScalarProperty Name="FEPAG_MONTO" ColumnName="FEPAG_MONTO" />
+                <ScalarProperty Name="FEPAG_FECHAPAGO" ColumnName="FEPAG_FECHAPAGO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PEDEP_DEPAR">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.PEDEP_DEPAR">
+              <MappingFragment StoreEntitySet="PEDEP_DEPAR">
+                <ScalarProperty Name="PEDEP_CODIGO" ColumnName="PEDEP_CODIGO" />
+                <ScalarProperty Name="PEDEP_DESCRI" ColumnName="PEDEP_DESCRI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PEEMP_EMPLE">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.PEEMP_EMPLE">
+              <MappingFragment StoreEntitySet="PEEMP_EMPLE">
+                <ScalarProperty Name="PEEMP_CODIGO" ColumnName="PEEMP_CODIGO" />
+                <ScalarProperty Name="PEDEP_CODIGO" ColumnName="PEDEP_CODIGO" />
+                <ScalarProperty Name="PEROL_CODIGO" ColumnName="PEROL_CODIGO" />
+                <ScalarProperty Name="PEPER_CODIGO" ColumnName="PEPER_CODIGO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PEESC_ESTCIV">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.PEESC_ESTCIV">
+              <MappingFragment StoreEntitySet="PEESC_ESTCIV">
+                <ScalarProperty Name="PEESC_CODIGO" ColumnName="PEESC_CODIGO" />
+                <ScalarProperty Name="PEESC_DESCRI" ColumnName="PEESC_DESCRI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PEPER_PERS">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.PEPER_PERS">
+              <MappingFragment StoreEntitySet="PEPER_PERS">
+                <ScalarProperty Name="PEPER_CODIGO" ColumnName="PEPER_CODIGO" />
+                <ScalarProperty Name="PSEX_CODIGO" ColumnName="PSEX_CODIGO" />
+                <ScalarProperty Name="PEESC_CODIGO" ColumnName="PEESC_CODIGO" />
+                <ScalarProperty Name="PEPER_NOMBRE" ColumnName="PEPER_NOMBRE" />
+                <ScalarProperty Name="PEPER_APELLIDO" ColumnName="PEPER_APELLIDO" />
+                <ScalarProperty Name="PEPER_CEDULA" ColumnName="PEPER_CEDULA" />
+                <ScalarProperty Name="PEPER_FECHANACI" ColumnName="PEPER_FECHANACI" />
+                <ScalarProperty Name="PEPER_CARGAS" ColumnName="PEPER_CARGAS" />
+                <ScalarProperty Name="PEPER_DIRECCION" ColumnName="PEPER_DIRECCION" />
+                <ScalarProperty Name="PEPER_CELULAR" ColumnName="PEPER_CELULAR" />
+                <ScalarProperty Name="PEPER_TELDOM" ColumnName="PEPER_TELDOM" />
+                <ScalarProperty Name="PEPER_EMAIL" ColumnName="PEPER_EMAIL" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PEROL_ROLES">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.PEROL_ROLES">
+              <MappingFragment StoreEntitySet="PEROL_ROLES">
+                <ScalarProperty Name="PEDEP_CODIGO" ColumnName="PEDEP_CODIGO" />
+                <ScalarProperty Name="PEROL_CODIGO" ColumnName="PEROL_CODIGO" />
+                <ScalarProperty Name="PEROL_DESCRI" ColumnName="PEROL_DESCRI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PSEX_SEXO">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.PSEX_SEXO">
+              <MappingFragment StoreEntitySet="PSEX_SEXO">
+                <ScalarProperty Name="PSEX_CODIGO" ColumnName="PSEX_CODIGO" />
+                <ScalarProperty Name="PSEX_DESCRI" ColumnName="PSEX_DESCRI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="XEEST_ESTAD">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.XEEST_ESTAD">
+              <MappingFragment StoreEntitySet="XEEST_ESTAD">
+                <ScalarProperty Name="XEEST_CODIGO" ColumnName="XEEST_CODIGO" />
+                <ScalarProperty Name="XEEST_DESCRI" ColumnName="XEEST_DESCRI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="XEOPC_OPCIO">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.XEOPC_OPCIO">
+              <MappingFragment StoreEntitySet="XEOPC_OPCIO">
+                <ScalarProperty Name="XEOPC_CODIGO" ColumnName="XEOPC_CODIGO" />
+                <ScalarProperty Name="XESIS_CODIGO" ColumnName="XESIS_CODIGO" />
+                <ScalarProperty Name="XEOPC_DESCRI" ColumnName="XEOPC_DESCRI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="XEOXP_OPCPE">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.XEOXP_OPCPE">
+              <MappingFragment StoreEntitySet="XEOXP_OPCPE">
+                <ScalarProperty Name="XEOPC_CODIGO" ColumnName="XEOPC_CODIGO" />
+                <ScalarProperty Name="XEPER_CODIGO" ColumnName="XEPER_CODIGO" />
+                <ScalarProperty Name="XEOXP_FECASI" ColumnName="XEOXP_FECASI" />
+                <ScalarProperty Name="XEOXP_FECRET" ColumnName="XEOXP_FECRET" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="XEPER_PERFI">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.XEPER_PERFI">
+              <MappingFragment StoreEntitySet="XEPER_PERFI">
+                <ScalarProperty Name="XEPER_CODIGO" ColumnName="XEPER_CODIGO" />
+                <ScalarProperty Name="XEPER_DESCRI" ColumnName="XEPER_DESCRI" />
+                <ScalarProperty Name="XEPER_OBSER" ColumnName="XEPER_OBSER" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="XESIS_SISTE">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.XESIS_SISTE">
+              <MappingFragment StoreEntitySet="XESIS_SISTE">
+                <ScalarProperty Name="XESIS_CODIGO" ColumnName="XESIS_CODIGO" />
+                <ScalarProperty Name="XESIS_DESCRI" ColumnName="XESIS_DESCRI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="XEUSU_USUAR">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.XEUSU_USUAR">
+              <MappingFragment StoreEntitySet="XEUSU_USUAR">
+                <ScalarProperty Name="XEUSU_LOGIN" ColumnName="XEUSU_LOGIN" />
+                <ScalarProperty Name="XEUSU_PASWD" ColumnName="XEUSU_PASWD" />
+                <ScalarProperty Name="XEEST_CODIGO" ColumnName="XEEST_CODIGO" />
+                <ScalarProperty Name="PEPER_CODIGO" ColumnName="PEPER_CODIGO" />
+                <ScalarProperty Name="XEUSU_FECCRE" ColumnName="XEUSU_FECCRE" />
+                <ScalarProperty Name="XEUSU_FECMOD" ColumnName="XEUSU_FECMOD" />
+                <ScalarProperty Name="XEUSU_PIEFIR" ColumnName="XEUSU_PIEFIR" />
+                <ScalarProperty Name="XEUSU_TOKEN_REC" ColumnName="XEUSU_TOKEN_REC" />
+                <ScalarProperty Name="XEUSU_FEC_EXP_TOK" ColumnName="XEUSU_FEC_EXP_TOK" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="XEUXP_USUPE">
+            <EntityTypeMapping TypeName="Monster_UniversityModel.XEUXP_USUPE">
+              <MappingFragment StoreEntitySet="XEUXP_USUPE">
+                <ScalarProperty Name="XEUSU_LOGIN" ColumnName="XEUSU_LOGIN" />
+                <ScalarProperty Name="XEPER_CODIGO" ColumnName="XEPER_CODIGO" />
+                <ScalarProperty Name="XEUXP_FECASI" ColumnName="XEUXP_FECASI" />
+                <ScalarProperty Name="XEUXP_FECRET" ColumnName="XEUXP_FECRET" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="AAREQ_REQI" TypeName="Monster_UniversityModel.AAREQ_REQI" StoreEntitySet="AAREQ_REQI">
+            <EndProperty Name="AEASI_ASIG">
+              <ScalarProperty Name="AEASI_CODIGO" ColumnName="AEA_AEASI_CODIGO" />
+            </EndProperty>
+            <EndProperty Name="AEASI_ASIG1">
+              <ScalarProperty Name="AEASI_CODIGO" ColumnName="AEASI_CODIGO" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <FunctionImportMapping FunctionImportName="sp_ValidarAcceso" FunctionName="Monster_UniversityModel.Store.sp_ValidarAcceso">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Monster_UniversityModel.sp_ValidarAcceso_Result">
+                <ScalarProperty Name="XEUSU_LOGIN" ColumnName="XEUSU_LOGIN" />
+                <ScalarProperty Name="XEUSU_PASWD" ColumnName="XEUSU_PASWD" />
+                <ScalarProperty Name="XEEST_CODIGO" ColumnName="XEEST_CODIGO" />
+                <ScalarProperty Name="PEPER_NOMBRE" ColumnName="PEPER_NOMBRE" />
+                <ScalarProperty Name="PEPER_APELLIDO" ColumnName="PEPER_APELLIDO" />
+                <ScalarProperty Name="PEPER_EMAIL" ColumnName="PEPER_EMAIL" />
+                <ScalarProperty Name="PEROL_CODIGO" ColumnName="PEROL_CODIGO" />
+                <ScalarProperty Name="PEDEP_CODIGO" ColumnName="PEDEP_CODIGO" />
+                <ScalarProperty Name="AEEST_CODIGO" ColumnName="AEEST_CODIGO" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
