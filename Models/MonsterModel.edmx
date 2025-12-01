@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="Monster_UniversityModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+    <Schema Namespace="SistemaMonsterModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="AAMAT_MATR">
           <Key>
             <PropertyRef Name="AEASI_CODIGO" />
@@ -746,7 +746,7 @@
         <Function Name="sp_ValidarAcceso" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="UsuarioIngresado" Type="varchar" Mode="In" />
         </Function>
-        <EntityContainer Name="Monster_UniversityModelStoreContainer">
+        <EntityContainer Name="SistemaMonsterModelStoreContainer">
           <EntitySet Name="AAMAT_MATR" EntityType="Self.AAMAT_MATR" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AANIV_NVEL" EntityType="Self.AANIV_NVEL" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AAREQ_REQI" EntityType="Self.AAREQ_REQI" Schema="dbo" store:Type="Tables" />
@@ -923,11 +923,10 @@
             <End Role="XEUXP_USUPE" EntitySet="XEUXP_USUPE" />
           </AssociationSet>
         </EntityContainer>
-      </Schema>
-    </edmx:StorageModels>
+      </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
-      <Schema Namespace="Monster_UniversityModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+      <Schema Namespace="SistemaMonsterModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
         <EntityType Name="AAMAT_MATR">
           <Key>
             <PropertyRef Name="AEASI_CODIGO" />
@@ -1708,7 +1707,7 @@
           <End Role="AEASI_ASIG" Type="Self.AEASI_ASIG" Multiplicity="*" />
           <End Role="AEASI_ASIG1" Type="Self.AEASI_ASIG" Multiplicity="*" />
         </Association>
-        <EntityContainer Name="Monster_UniversityEntities1" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="SistemaMonsterEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="AAMAT_MATR" EntityType="Self.AAMAT_MATR" />
           <EntitySet Name="AANIV_NVEL" EntityType="Self.AANIV_NVEL" />
           <EntitySet Name="AEARE_AREA" EntityType="Self.AEARE_AREA" />
@@ -1879,7 +1878,7 @@
             <End Role="AEASI_ASIG" EntitySet="AEASI_ASIG" />
             <End Role="AEASI_ASIG1" EntitySet="AEASI_ASIG" />
           </AssociationSet>
-          <FunctionImport Name="sp_ValidarAcceso" ReturnType="Collection(Monster_UniversityModel.sp_ValidarAcceso_Result)">
+          <FunctionImport Name="sp_ValidarAcceso" ReturnType="Collection(SistemaMonsterModel.sp_ValidarAcceso_Result)">
             <Parameter Name="UsuarioIngresado" Mode="In" Type="String" />
           </FunctionImport>
         </EntityContainer>
@@ -1899,9 +1898,9 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="Monster_UniversityModelStoreContainer" CdmEntityContainer="Monster_UniversityEntities1">
+        <EntityContainerMapping StorageEntityContainer="SistemaMonsterModelStoreContainer" CdmEntityContainer="SistemaMonsterEntities">
           <EntitySetMapping Name="AAMAT_MATR">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.AAMAT_MATR">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.AAMAT_MATR">
               <MappingFragment StoreEntitySet="AAMAT_MATR">
                 <ScalarProperty Name="AEASI_CODIGO" ColumnName="AEASI_CODIGO" />
                 <ScalarProperty Name="AEGRU_CODIGO" ColumnName="AEGRU_CODIGO" />
@@ -1912,7 +1911,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="AANIV_NVEL">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.AANIV_NVEL">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.AANIV_NVEL">
               <MappingFragment StoreEntitySet="AANIV_NVEL">
                 <ScalarProperty Name="AECAR_CODIGO" ColumnName="AECAR_CODIGO" />
                 <ScalarProperty Name="AEASI_CODIGO" ColumnName="AEASI_CODIGO" />
@@ -1922,7 +1921,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="AEARE_AREA">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.AEARE_AREA">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.AEARE_AREA">
               <MappingFragment StoreEntitySet="AEARE_AREA">
                 <ScalarProperty Name="AEARE_CODIGO" ColumnName="AEARE_CODIGO" />
                 <ScalarProperty Name="AEARE_NOMBRE" ColumnName="AEARE_NOMBRE" />
@@ -1930,7 +1929,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="AEASI_ASIG">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.AEASI_ASIG">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.AEASI_ASIG">
               <MappingFragment StoreEntitySet="AEASI_ASIG">
                 <ScalarProperty Name="AEASI_CODIGO" ColumnName="AEASI_CODIGO" />
                 <ScalarProperty Name="AEARE_CODIGO" ColumnName="AEARE_CODIGO" />
@@ -1939,7 +1938,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="AEAUL_AULA">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.AEAUL_AULA">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.AEAUL_AULA">
               <MappingFragment StoreEntitySet="AEAUL_AULA">
                 <ScalarProperty Name="AEAUL_CODIGO" ColumnName="AEAUL_CODIGO" />
                 <ScalarProperty Name="AEAUL_NOMBRE" ColumnName="AEAUL_NOMBRE" />
@@ -1949,7 +1948,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="AECAR_CARR">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.AECAR_CARR">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.AECAR_CARR">
               <MappingFragment StoreEntitySet="AECAR_CARR">
                 <ScalarProperty Name="AECAR_CODIGO" ColumnName="AECAR_CODIGO" />
                 <ScalarProperty Name="AECAR_NOMBRE" ColumnName="AECAR_NOMBRE" />
@@ -1958,7 +1957,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="AEEST_ESTU">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.AEEST_ESTU">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.AEEST_ESTU">
               <MappingFragment StoreEntitySet="AEEST_ESTU">
                 <ScalarProperty Name="AEEST_CODIGO" ColumnName="AEEST_CODIGO" />
                 <ScalarProperty Name="AECAR_CODIGO" ColumnName="AECAR_CODIGO" />
@@ -1967,7 +1966,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="AEGRU_GRUP">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.AEGRU_GRUP">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.AEGRU_GRUP">
               <MappingFragment StoreEntitySet="AEGRU_GRUP">
                 <ScalarProperty Name="AEASI_CODIGO" ColumnName="AEASI_CODIGO" />
                 <ScalarProperty Name="AEGRU_CODIGO" ColumnName="AEGRU_CODIGO" />
@@ -1979,7 +1978,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="AEHOR_HORA">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.AEHOR_HORA">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.AEHOR_HORA">
               <MappingFragment StoreEntitySet="AEHOR_HORA">
                 <ScalarProperty Name="AEHOR_CODIGO" ColumnName="AEHOR_CODIGO" />
                 <ScalarProperty Name="AEHOR_DIASEMANA" ColumnName="AEHOR_DIASEMANA" />
@@ -1989,7 +1988,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="AENOT_NOTA">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.AENOT_NOTA">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.AENOT_NOTA">
               <MappingFragment StoreEntitySet="AENOT_NOTA">
                 <ScalarProperty Name="AEEST_CODIGO" ColumnName="AEEST_CODIGO" />
                 <ScalarProperty Name="PEEMP_CODIGO" ColumnName="PEEMP_CODIGO" />
@@ -2002,7 +2001,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="AEPER_PERI">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.AEPER_PERI">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.AEPER_PERI">
               <MappingFragment StoreEntitySet="AEPER_PERI">
                 <ScalarProperty Name="AEPER_CODIGOPERI" ColumnName="AEPER_CODIGOPERI" />
                 <ScalarProperty Name="PEEMP_CODIGO" ColumnName="PEEMP_CODIGO" />
@@ -2014,7 +2013,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="FEBEC_BECA">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.FEBEC_BECA">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.FEBEC_BECA">
               <MappingFragment StoreEntitySet="FEBEC_BECA">
                 <ScalarProperty Name="FEBEC_CODIGOBECA" ColumnName="FEBEC_CODIGOBECA" />
                 <ScalarProperty Name="FEBEC_NOMBREBECA" ColumnName="FEBEC_NOMBREBECA" />
@@ -2024,7 +2023,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="FECAF_CABFAC">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.FECAF_CABFAC">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.FECAF_CABFAC">
               <MappingFragment StoreEntitySet="FECAF_CABFAC">
                 <ScalarProperty Name="FECAF_NUMFAC" ColumnName="FECAF_NUMFAC" />
                 <ScalarProperty Name="FEBEC_CODIGOBECA" ColumnName="FEBEC_CODIGOBECA" />
@@ -2042,7 +2041,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="FECPO_CPAG">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.FECPO_CPAG">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.FECPO_CPAG">
               <MappingFragment StoreEntitySet="FECPO_CPAG">
                 <ScalarProperty Name="FECPO_CODIGO" ColumnName="FECPO_CODIGO" />
                 <ScalarProperty Name="FECPO_NOMBRE" ColumnName="FECPO_NOMBRE" />
@@ -2052,7 +2051,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="FEDET_DETA">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.FEDET_DETA">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.FEDET_DETA">
               <MappingFragment StoreEntitySet="FEDET_DETA">
                 <ScalarProperty Name="FEDET_CODIGO" ColumnName="FEDET_CODIGO" />
                 <ScalarProperty Name="FECAF_NUMFAC" ColumnName="FECAF_NUMFAC" />
@@ -2063,7 +2062,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="FEFPG_FPAG">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.FEFPG_FPAG">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.FEFPG_FPAG">
               <MappingFragment StoreEntitySet="FEFPG_FPAG">
                 <ScalarProperty Name="FEFPG_CODIGO" ColumnName="FEFPG_CODIGO" />
                 <ScalarProperty Name="FEPAG_COIDGO" ColumnName="FEPAG_COIDGO" />
@@ -2072,7 +2071,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="FEPAG_PAGO">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.FEPAG_PAGO">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.FEPAG_PAGO">
               <MappingFragment StoreEntitySet="FEPAG_PAGO">
                 <ScalarProperty Name="FEPAG_COIDGO" ColumnName="FEPAG_COIDGO" />
                 <ScalarProperty Name="FECAF_NUMFAC" ColumnName="FECAF_NUMFAC" />
@@ -2082,7 +2081,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="PEDEP_DEPAR">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.PEDEP_DEPAR">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.PEDEP_DEPAR">
               <MappingFragment StoreEntitySet="PEDEP_DEPAR">
                 <ScalarProperty Name="PEDEP_CODIGO" ColumnName="PEDEP_CODIGO" />
                 <ScalarProperty Name="PEDEP_DESCRI" ColumnName="PEDEP_DESCRI" />
@@ -2090,7 +2089,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="PEEMP_EMPLE">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.PEEMP_EMPLE">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.PEEMP_EMPLE">
               <MappingFragment StoreEntitySet="PEEMP_EMPLE">
                 <ScalarProperty Name="PEEMP_CODIGO" ColumnName="PEEMP_CODIGO" />
                 <ScalarProperty Name="PEDEP_CODIGO" ColumnName="PEDEP_CODIGO" />
@@ -2100,7 +2099,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="PEESC_ESTCIV">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.PEESC_ESTCIV">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.PEESC_ESTCIV">
               <MappingFragment StoreEntitySet="PEESC_ESTCIV">
                 <ScalarProperty Name="PEESC_CODIGO" ColumnName="PEESC_CODIGO" />
                 <ScalarProperty Name="PEESC_DESCRI" ColumnName="PEESC_DESCRI" />
@@ -2108,7 +2107,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="PEPER_PERS">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.PEPER_PERS">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.PEPER_PERS">
               <MappingFragment StoreEntitySet="PEPER_PERS">
                 <ScalarProperty Name="PEPER_CODIGO" ColumnName="PEPER_CODIGO" />
                 <ScalarProperty Name="PSEX_CODIGO" ColumnName="PSEX_CODIGO" />
@@ -2126,7 +2125,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="PEROL_ROLES">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.PEROL_ROLES">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.PEROL_ROLES">
               <MappingFragment StoreEntitySet="PEROL_ROLES">
                 <ScalarProperty Name="PEDEP_CODIGO" ColumnName="PEDEP_CODIGO" />
                 <ScalarProperty Name="PEROL_CODIGO" ColumnName="PEROL_CODIGO" />
@@ -2135,7 +2134,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="PSEX_SEXO">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.PSEX_SEXO">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.PSEX_SEXO">
               <MappingFragment StoreEntitySet="PSEX_SEXO">
                 <ScalarProperty Name="PSEX_CODIGO" ColumnName="PSEX_CODIGO" />
                 <ScalarProperty Name="PSEX_DESCRI" ColumnName="PSEX_DESCRI" />
@@ -2143,7 +2142,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="XEEST_ESTAD">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.XEEST_ESTAD">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.XEEST_ESTAD">
               <MappingFragment StoreEntitySet="XEEST_ESTAD">
                 <ScalarProperty Name="XEEST_CODIGO" ColumnName="XEEST_CODIGO" />
                 <ScalarProperty Name="XEEST_DESCRI" ColumnName="XEEST_DESCRI" />
@@ -2151,7 +2150,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="XEOPC_OPCIO">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.XEOPC_OPCIO">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.XEOPC_OPCIO">
               <MappingFragment StoreEntitySet="XEOPC_OPCIO">
                 <ScalarProperty Name="XEOPC_CODIGO" ColumnName="XEOPC_CODIGO" />
                 <ScalarProperty Name="XESIS_CODIGO" ColumnName="XESIS_CODIGO" />
@@ -2160,7 +2159,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="XEOXP_OPCPE">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.XEOXP_OPCPE">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.XEOXP_OPCPE">
               <MappingFragment StoreEntitySet="XEOXP_OPCPE">
                 <ScalarProperty Name="XEOPC_CODIGO" ColumnName="XEOPC_CODIGO" />
                 <ScalarProperty Name="XEPER_CODIGO" ColumnName="XEPER_CODIGO" />
@@ -2170,7 +2169,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="XEPER_PERFI">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.XEPER_PERFI">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.XEPER_PERFI">
               <MappingFragment StoreEntitySet="XEPER_PERFI">
                 <ScalarProperty Name="XEPER_CODIGO" ColumnName="XEPER_CODIGO" />
                 <ScalarProperty Name="XEPER_DESCRI" ColumnName="XEPER_DESCRI" />
@@ -2179,7 +2178,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="XESIS_SISTE">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.XESIS_SISTE">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.XESIS_SISTE">
               <MappingFragment StoreEntitySet="XESIS_SISTE">
                 <ScalarProperty Name="XESIS_CODIGO" ColumnName="XESIS_CODIGO" />
                 <ScalarProperty Name="XESIS_DESCRI" ColumnName="XESIS_DESCRI" />
@@ -2187,7 +2186,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="XEUSU_USUAR">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.XEUSU_USUAR">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.XEUSU_USUAR">
               <MappingFragment StoreEntitySet="XEUSU_USUAR">
                 <ScalarProperty Name="XEUSU_LOGIN" ColumnName="XEUSU_LOGIN" />
                 <ScalarProperty Name="XEUSU_PASWD" ColumnName="XEUSU_PASWD" />
@@ -2202,7 +2201,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="XEUXP_USUPE">
-            <EntityTypeMapping TypeName="Monster_UniversityModel.XEUXP_USUPE">
+            <EntityTypeMapping TypeName="SistemaMonsterModel.XEUXP_USUPE">
               <MappingFragment StoreEntitySet="XEUXP_USUPE">
                 <ScalarProperty Name="XEUSU_LOGIN" ColumnName="XEUSU_LOGIN" />
                 <ScalarProperty Name="XEPER_CODIGO" ColumnName="XEPER_CODIGO" />
@@ -2211,7 +2210,7 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <AssociationSetMapping Name="AAREQ_REQI" TypeName="Monster_UniversityModel.AAREQ_REQI" StoreEntitySet="AAREQ_REQI">
+          <AssociationSetMapping Name="AAREQ_REQI" TypeName="SistemaMonsterModel.AAREQ_REQI" StoreEntitySet="AAREQ_REQI">
             <EndProperty Name="AEASI_ASIG">
               <ScalarProperty Name="AEASI_CODIGO" ColumnName="AEA_AEASI_CODIGO" />
             </EndProperty>
@@ -2219,9 +2218,9 @@
               <ScalarProperty Name="AEASI_CODIGO" ColumnName="AEASI_CODIGO" />
             </EndProperty>
           </AssociationSetMapping>
-          <FunctionImportMapping FunctionImportName="sp_ValidarAcceso" FunctionName="Monster_UniversityModel.Store.sp_ValidarAcceso">
+          <FunctionImportMapping FunctionImportName="sp_ValidarAcceso" FunctionName="SistemaMonsterModel.Store.sp_ValidarAcceso">
             <ResultMapping>
-              <ComplexTypeMapping TypeName="Monster_UniversityModel.sp_ValidarAcceso_Result">
+              <ComplexTypeMapping TypeName="SistemaMonsterModel.sp_ValidarAcceso_Result">
                 <ScalarProperty Name="XEUSU_LOGIN" ColumnName="XEUSU_LOGIN" />
                 <ScalarProperty Name="XEUSU_PASWD" ColumnName="XEUSU_PASWD" />
                 <ScalarProperty Name="XEEST_CODIGO" ColumnName="XEEST_CODIGO" />

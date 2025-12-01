@@ -16,10 +16,10 @@ namespace Monster_University_DOTNET.Models
     using System.Data.Objects.DataClasses;
     using System.Linq;
     
-    public partial class Monster_UniversityEntities1 : DbContext
+    public partial class SistemaMonsterEntities : DbContext
     {
-        public Monster_UniversityEntities1()
-            : base("name=Monster_UniversityEntities1")
+        public SistemaMonsterEntities()
+            : base("name=SistemaMonsterEntities")
         {
         }
     

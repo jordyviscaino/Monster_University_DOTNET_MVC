@@ -1,0 +1,95 @@
+﻿@model Monster_University_DOTNET.Models.RegistroViewModel
+
+@{
+    Layout = null;
+    ViewBag.Title = "Registro de Usuario";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <link href="@Url.Content("~/Content/bootstrap.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/estilos.css")" rel="stylesheet" />
+    <style>
+        /* Ajuste para formulario más grande */
+        .glass-card {
+            max-width: 600px;
+            margin-top: 50px;
+            margin-bottom: 50px;
+        }
+    </style>
+</head>
+<body class="Fondo">
+
+    <div class="transparente2 glass-card">
+        <h2>CREAR CUENTA</h2>
+        <p>Únete a Monster University</p>
+
+        @using (Html.BeginForm("Register", "Access", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">@ViewBag.Error</div>
+            }
+
+            <div class="row">
+                <div class="col-md-6 mb-3 text-start">
+                    <label>Cédula</label>
+                    @Html.TextBoxFor(m => m.Cedula, new { @class = "glass-input", placeholder = "10 dígitos" })
+                    @Html.ValidationMessageFor(m => m.Cedula, "", new { @class = "text-warning small" })
+                </div>
+                <div class="col-md-6 mb-3 text-start">
+                    <label>Correo Electrónico</label>
+                    @Html.TextBoxFor(m => m.Email, new { @class = "glass-input", placeholder = "ejemplo@mail.com" })
+                    @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-warning small" })
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3 text-start">
+                    <label>Nombres</label>
+                    @Html.TextBoxFor(m => m.Nombre, new { @class = "glass-input" })
+                </div>
+                <div class="col-md-6 mb-3 text-start">
+                    <label>Apellidos</label>
+                    @Html.TextBoxFor(m => m.Apellido, new { @class = "glass-input" })
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3 text-start">
+                    <label>Género</label>
+                    @Html.DropDownListFor(m => m.SexoCodigo, (IEnumerable<SelectListItem>)ViewBag.ListaSexos, "Seleccione...", new { @class = "glass-input", style = "background: rgba(0,0,0,0.5);" })
+                </div>
+                <div class="col-md-6 mb-3 text-start">
+                    <label>Estado Civil</label>
+                    @Html.DropDownListFor(m => m.EstadoCivilCodigo, (IEnumerable<SelectListItem>)ViewBag.ListaEstadoCivil, "Seleccione...", new { @class = "glass-input", style = "background: rgba(0,0,0,0.5);" })
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3 text-start">
+                    <label>Contraseña</label>
+                    @Html.PasswordFor(m => m.Password, new { @class = "glass-input" })
+                </div>
+                <div class="col-md-6 mb-3 text-start">
+                    <label>Confirmar</label>
+                    @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "glass-input" })
+                    @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "text-warning small" })
+                </div>
+            </div>
+
+            <button type="submit" class="btn-glass">REGISTRARSE</button>
+
+            <div class="mt-3">
+                <a href="@Url.Action("Login", "Access")" class="forgot-link">¿Ya tienes cuenta? Inicia Sesión</a>
+            </div>
+        }
+    </div>
+
+</body>
+</html>

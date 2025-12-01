@@ -56,5 +56,51 @@ namespace Monster_University_DOTNET.Controllers
             Session.Abandon();
             return RedirectToAction("Login");
         }
+
+        public ActionResult Register()
+        {
+            if (Session["UsuarioLogueado"] != null) return RedirectToAction("Index", "Home");
+            // Cargamos las listas para los Dropdowns
+            LogicaAcceso logica = new LogicaAcceso();
+
+            // ViewBag se usa para pasar datos auxiliares a la vista
+            ViewBag.ListaSexos = new SelectList((System.Collections.IEnumerable)logica.ObtenerSexos(), "Id", "Nombre");
+            ViewBag.ListaEstadoCivil = new SelectList((System.Collections.IEnumerable)logica.ObtenerEstadosCiviles(), "Id", "Nombre");
+
+            return View();
+        }
+
+        // POST: Access/Register
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Register(RegistroViewModel modelo)
+        {
+            LogicaAcceso logica = new LogicaAcceso();
+
+            // 1. Validar modelo (Data Annotations)
+            if (ModelState.IsValid)
+            {
+                string error = "";
+                bool resultado = logica.RegistrarUsuario(modelo, out error);
+
+                if (resultado)
+                {
+                    // Éxito: Redirigir al Login con mensaje
+                    TempData["Mensaje"] = "¡Cuenta creada exitosamente! Por favor inicia sesión.";
+                    return RedirectToAction("Login");
+                }
+                else
+                {
+                    // Error de lógica (ej: correo duplicado)
+                    ViewBag.Error = error;
+                }
+            }
+
+            // Si falló algo, recargamos las listas para que no se rompa la vista
+            ViewBag.ListaSexos = new SelectList((System.Collections.IEnumerable)logica.ObtenerSexos(), "Id", "Nombre");
+            ViewBag.ListaEstadoCivil = new SelectList((System.Collections.IEnumerable)logica.ObtenerEstadosCiviles(), "Id", "Nombre");
+
+            return View(modelo);
+        }
     }
 }
