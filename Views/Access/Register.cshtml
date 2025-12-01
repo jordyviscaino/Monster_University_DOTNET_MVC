@@ -2,7 +2,7 @@
 
 @{
     Layout = null;
-    ViewBag.Title = "Registro de Usuario";
+    ViewBag.Title = "Registro de Estudiante";
 }
 
 <!DOCTYPE html>
@@ -12,20 +12,19 @@
     <title>@ViewBag.Title</title>
     <link href="@Url.Content("~/Content/bootstrap.css")" rel="stylesheet" />
     <link href="@Url.Content("~/Content/estilos.css")" rel="stylesheet" />
+
     <style>
-        /* Ajuste para formulario más grande */
-        .glass-card {
-            max-width: 600px;
-            margin-top: 50px;
-            margin-bottom: 50px;
+        /* Ajuste específico para que el formulario de registro (más alto) quepa bien */
+        .glass-card-reg {
+            max-width: 700px; /* Más ancho que el login */
+            margin: 40px auto;
         }
     </style>
 </head>
 <body class="Fondo">
 
-    <div class="transparente2 glass-card">
-        <h2>CREAR CUENTA</h2>
-        <p>Únete a Monster University</p>
+    <div class="transparente2 glass-card-reg">
+        <h2 class="mb-4">REGISTRO DE USUARIO</h2>
 
         @using (Html.BeginForm("Register", "Access", FormMethod.Post))
         {
@@ -33,60 +32,72 @@
 
             if (ViewBag.Error != null)
             {
-                <div class="alert alert-danger">@ViewBag.Error</div>
+                <div class="alert alert-danger text-center">@ViewBag.Error</div>
             }
 
             <div class="row">
-                <div class="col-md-6 mb-3 text-start">
-                    <label>Cédula</label>
-                    @Html.TextBoxFor(m => m.Cedula, new { @class = "glass-input", placeholder = "10 dígitos" })
-                    @Html.ValidationMessageFor(m => m.Cedula, "", new { @class = "text-warning small" })
+                <div class="col-md-6">
+                    <div class="mb-3 text-start">
+                        <label>Cédula de Identidad</label>
+                        @Html.TextBoxFor(m => m.Cedula, new { @class = "glass-input", placeholder = "10 dígitos", maxlength = "10" })
+                        @Html.ValidationMessageFor(m => m.Cedula, "", new { @class = "text-warning small" })
+                    </div>
+
+                    <div class="mb-3 text-start">
+                        <label>Nombres</label>
+                        @Html.TextBoxFor(m => m.Nombre, new { @class = "glass-input" })
+                        @Html.ValidationMessageFor(m => m.Nombre, "", new { @class = "text-warning small" })
+                    </div>
+
+                    <div class="mb-3 text-start">
+                        <label>Género</label>
+                        @Html.DropDownListFor(m => m.SexoCodigo, (IEnumerable<SelectListItem>)ViewBag.ListaSexos, "Seleccione...", new { @class = "glass-input", style = "background-color: #333;" })
+                        @Html.ValidationMessageFor(m => m.SexoCodigo, "", new { @class = "text-warning small" })
+                    </div>
                 </div>
-                <div class="col-md-6 mb-3 text-start">
-                    <label>Correo Electrónico</label>
-                    @Html.TextBoxFor(m => m.Email, new { @class = "glass-input", placeholder = "ejemplo@mail.com" })
-                    @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-warning small" })
+
+                <div class="col-md-6">
+                    <div class="mb-3 text-start">
+                        <label>Correo Electrónico</label>
+                        @Html.TextBoxFor(m => m.Email, new { @class = "glass-input", type = "email" })
+                        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-warning small" })
+                    </div>
+
+                    <div class="mb-3 text-start">
+                        <label>Apellidos</label>
+                        @Html.TextBoxFor(m => m.Apellido, new { @class = "glass-input" })
+                        @Html.ValidationMessageFor(m => m.Apellido, "", new { @class = "text-warning small" })
+                    </div>
+
+                    <div class="mb-3 text-start">
+                        <label>Estado Civil</label>
+                        @Html.DropDownListFor(m => m.EstadoCivilCodigo, (IEnumerable<SelectListItem>)ViewBag.ListaEstadoCivil, "Seleccione...", new { @class = "glass-input", style = "background-color: #333;" })
+                        @Html.ValidationMessageFor(m => m.EstadoCivilCodigo, "", new { @class = "text-warning small" })
+                    </div>
                 </div>
             </div>
 
-            <div class="row">
-                <div class="col-md-6 mb-3 text-start">
-                    <label>Nombres</label>
-                    @Html.TextBoxFor(m => m.Nombre, new { @class = "glass-input" })
-                </div>
-                <div class="col-md-6 mb-3 text-start">
-                    <label>Apellidos</label>
-                    @Html.TextBoxFor(m => m.Apellido, new { @class = "glass-input" })
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="col-md-6 mb-3 text-start">
-                    <label>Género</label>
-                    @Html.DropDownListFor(m => m.SexoCodigo, (IEnumerable<SelectListItem>)ViewBag.ListaSexos, "Seleccione...", new { @class = "glass-input", style = "background: rgba(0,0,0,0.5);" })
-                </div>
-                <div class="col-md-6 mb-3 text-start">
-                    <label>Estado Civil</label>
-                    @Html.DropDownListFor(m => m.EstadoCivilCodigo, (IEnumerable<SelectListItem>)ViewBag.ListaEstadoCivil, "Seleccione...", new { @class = "glass-input", style = "background: rgba(0,0,0,0.5);" })
-                </div>
-            </div>
+            <hr style="border-color: rgba(255,255,255,0.3);" />
 
             <div class="row">
                 <div class="col-md-6 mb-3 text-start">
                     <label>Contraseña</label>
                     @Html.PasswordFor(m => m.Password, new { @class = "glass-input" })
+                    @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-warning small" })
                 </div>
                 <div class="col-md-6 mb-3 text-start">
-                    <label>Confirmar</label>
+                    <label>Confirmar Contraseña</label>
                     @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "glass-input" })
                     @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "text-warning small" })
                 </div>
             </div>
 
-            <button type="submit" class="btn-glass">REGISTRARSE</button>
+            <div class="mt-3">
+                <button type="submit" class="btn-glass">CREAR CUENTA</button>
+            </div>
 
             <div class="mt-3">
-                <a href="@Url.Action("Login", "Access")" class="forgot-link">¿Ya tienes cuenta? Inicia Sesión</a>
+                <a href="@Url.Action("Login", "Access")" class="forgot-link">Volver al Inicio de Sesión</a>
             </div>
         }
     </div>
