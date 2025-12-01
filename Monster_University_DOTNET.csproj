@@ -55,6 +55,7 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Security" />
+    <Reference Include="System.Transactions" />
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.ApplicationServices" />
@@ -218,6 +219,7 @@
     <Compile Include="Models\PSEX_SEXO.cs">
       <DependentUpon>MonsterModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\RegistroViewModel.cs" />
     <Compile Include="Models\sp_ValidarAcceso_Result.cs">
       <DependentUpon>MonsterModel.tt</DependentUpon>
     </Compile>
@@ -246,6 +248,10 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="App_Data\SistemaMonster.mdf" />
+    <Content Include="App_Data\SistemaMonster_log.ldf">
+      <DependentUpon>SistemaMonster.mdf</DependentUpon>
+    </Content>
     <Content Include="Content\bootstrap-grid.css" />
     <Content Include="Content\bootstrap-grid.min.css" />
     <Content Include="Content\bootstrap-grid.rtl.css" />
@@ -272,8 +278,8 @@
     <Content Include="images\Monster_Logo.jpg" />
     <Content Include="Models\MonsterModel.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>MonsterModel.Context.cs</LastGenOutput>
       <DependentUpon>MonsterModel.edmx</DependentUpon>
+      <LastGenOutput>MonsterModel.Context.cs</LastGenOutput>
     </Content>
     <Content Include="Models\MonsterModel.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
@@ -319,9 +325,9 @@
     <Content Include="Views\Home\Contact.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Access\Login.cshtml" />
+    <Content Include="Views\Access\Register.cshtml" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="App_Data\" />
     <Folder Include="Views\Login\" />
   </ItemGroup>
   <ItemGroup>

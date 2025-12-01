@@ -3,28 +3,26 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Monster_University_DOTNET.Models;
 
 namespace Monster_University_DOTNET.Controllers
 {
     public class HomeController : Controller
     {
+        // GET: Home/Index
         public ActionResult Index()
         {
-            return View();
-        }
+            // 1. Verificar seguridad (Si no hay sesión, al login)
+            if (Session["UsuarioLogueado"] == null)
+            {
+                return RedirectToAction("Login", "Access");
+            }
 
-        public ActionResult About()
-        {
-            ViewBag.Message = "Your application description page.";
+            // 2. Recuperar el usuario de la memoria
+            Usuario usuarioActual = Session["UsuarioLogueado"] as Usuario;
 
-            return View();
-        }
-
-        public ActionResult Contact()
-        {
-            ViewBag.Message = "Your contact page.";
-
-            return View();
+            // 3. Enviarlo a la vista para ver sus datos
+            return View(usuarioActual);
         }
     }
 }
